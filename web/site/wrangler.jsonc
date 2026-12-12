@@ -10,8 +10,13 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
-  // shop.iyiyi.xyz is attached to this Worker (its old Shopify DNS record was removed).
-  "routes": [{ "pattern": "shop.iyiyi.xyz", "custom_domain": true }],
+  // Custom domains attached to this Worker. Keep every one listed here: a deploy removes any
+  // custom domain that is not in this list. shop.iyiyi.xyz redirects to /shop (see worker.js).
+  "routes": [
+    { "pattern": "iyiyi.xyz", "custom_domain": true },
+    { "pattern": "www.iyiyi.xyz", "custom_domain": true },
+    { "pattern": "shop.iyiyi.xyz", "custom_domain": true }
+  ],
   "vars": {
     "SUPABASE_URL": "https://sqsjwcsrgcgcpxccxedp.supabase.co",
     "MAIL_FROM": "reports@iyiyi.xyz",
