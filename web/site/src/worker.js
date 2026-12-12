@@ -103,6 +103,8 @@ async function okx(request, url, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
+    // The old Shopify store address now lands on the new shop.
+    if (url.hostname === 'shop.iyiyi.xyz') return Response.redirect('https://iyiyi.xyz/shop/', 301)
     if (url.pathname.startsWith('/api/okx/')) {
       if (request.method !== 'GET') return json({ error: 'GET only' }, 405)
       return okx(request, url, ctx)
