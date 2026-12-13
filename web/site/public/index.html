@@ -250,6 +250,13 @@
     .foot-soc { display: flex; flex-wrap: wrap; gap: 10px 18px; width: 100%; margin-top: 4px; }
     .foot-soc a { display: inline-flex; align-items: center; gap: 7px; }
     .foot-soc svg { width: 16px; height: 16px; }
+    .tees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    .tee { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 22px; text-align: center; font-size: 14px; color: var(--text); text-decoration: none; }
+    .tee span:last-child { color: var(--muted); font-size: 13px; }
+    .tim { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 6px; }
+    .tim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s; }
+    .tim .tb { opacity: 0; } .tee:hover .tb { opacity: 1; }
+    @media (max-width: 800px) { .tees { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 1080px) { .nav { gap: 18px; font-size: 13px; } }
     @media (max-width: 960px) { .nav { display: none; } }
     /* Language menu (stays visible on phones; the nav links hide under 960px) */
@@ -498,6 +505,14 @@
           <span><small>No download</small><b>Open on the web</b></span>
         </a>
       </div>
+    </section>
+
+    <!-- Shirts -->
+    <section id="tees" class="wrap" style="padding-top:10px">
+      <span class="kicker">iYiYi Shop</span>
+      <h2 class="sec">Wear the brand.</h2>
+      <div class="tees"><a class="glass lift tee" href="/shop/#0"><span class="tim"><img src="/shop/img/96c9389fa6904a6cba998af22614ffaf.jpg" alt="Inu Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/96c9389fa6904a6cba998af22614ffaf-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Inu Inu Shirt</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#1"><span class="tim"><img src="/shop/img/6089f812fcb740a9b6e53cf873d106b9.jpg" alt="Streetwear Pepe Shirt V2" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/6089f812fcb740a9b6e53cf873d106b9-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Streetwear Pepe Shirt V2</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#3"><span class="tim"><img src="/shop/img/790c2a583b5e4276a6b470709387a42f.jpg" alt="Hyperliquid HYPE Shirt V4" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/790c2a583b5e4276a6b470709387a42f-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Hyperliquid HYPE Shirt V4</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#6"><span class="tim"><img src="/shop/img/2875e52bf8ae4f21920f149e5d240b06.jpg" alt="Shiba Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/2875e52bf8ae4f21920f149e5d240b06-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Shiba Inu Shirt</b><span>$65 · Free shipping</span></a></div>
+      <div class="cta" style="margin-top:18px"><a class="glass btn" href="/shop/">Shop all shirts</a></div>
     </section>
 
     <!-- What's new in 1.5.0 -->
