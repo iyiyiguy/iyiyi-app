@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { Ionicons } from '@expo/vector-icons'
 import { colors } from '../theme'
 import { Press } from '../lib/motion'
-import useIsPro from '../lib/useIsPro'
+import useIsPro, { ALL_FREE } from '../lib/useIsPro'
 import { useT } from '../i18n'
 import strings from '../i18n/strings/goPro'
 
@@ -14,6 +14,7 @@ export default function GoProBanner({ navigation, compact = false, style, showWh
   const isPro = useIsPro()
   const t = useT(strings)
   const open = () => navigation.navigate('Subscription')
+  if (ALL_FREE) return null // everything is free: no Go Pro prompts
   if (isPro === true && showWhenPro) {
     return (
       <Press onPress={open} style={[styles.cardWrap, style]} accessibilityLabel={t('manage_a11y')} haptic="selection">

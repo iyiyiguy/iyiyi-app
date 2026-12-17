@@ -18,6 +18,7 @@ LOCALE = "en-US"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = ROOT / "store-assets" / "metadata" / LOCALE
 SHOTS = ROOT / "store-assets" / "higgsfield-2026-10"
+PANO = ROOT / "store-assets" / "next-release-panorama"  # panorama cut into 6 slides per size
 UPLOAD_SCREENSHOTS = os.environ.get("UPLOAD_SCREENSHOTS", "false").lower() == "true"
 API = "https://api.appstoreconnect.apple.com/v1"
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
@@ -69,8 +70,8 @@ def patch(kind, obj_id, attrs, label):
 
 def upload_screenshots(version_loc_id):
     sets = {
-        "APP_IPHONE_67": SHOTS / "6.9in-1290x2796",
-        "APP_IPHONE_65": SHOTS / "6.5in-1242x2688",
+        "APP_IPHONE_67": sorted(PANO.glob("appstore-6.9-*.png")) or SHOTS / "6.9in-1290x2796",
+        "APP_IPHONE_65": sorted(PANO.glob("appstore-6.5-*.png")) or SHOTS / "6.5in-1242x2688",
         "APP_IPHONE_55": SHOTS / "5.5in-1242x2208",
         "APP_IPAD_PRO_129": SHOTS / "ipad-12.9-2048x2732",
         "APP_IPAD_PRO_3GEN_129": SHOTS / "ipad-13-2064x2752",
@@ -78,7 +79,7 @@ def upload_screenshots(version_loc_id):
     existing = {s["attributes"]["screenshotDisplayType"]: s for s in
                 call("GET", f"/appStoreVersionLocalizations/{version_loc_id}/appScreenshotSets")["data"]}
     for display, folder in sets.items():
-        files = sorted([*folder.glob("*.png"), *folder.glob("*.jpg")])
+        files = folder if isinstance(folder, list) else sorted([*folder.glob("*.png"), *folder.glob("*.jpg")])
         if not files:
             continue
         sset = existing.get(display)

@@ -7,6 +7,11 @@ import { apiJson } from './api'
 // screens and refreshed whenever a screen using it comes into focus (e.g. after subscribing).
 const PAID = ['pro', 'pro_local', 'pro_national', 'pro_all', 'premium', 'creator', 'business', 'business_pro']
 const BUSINESS_TIERS = ['business', 'business_pro']
+
+// Everything in iYiYi is free. While this is true the Business tools are unlocked for everyone and
+// the paywall and every "Go Pro" prompt are hidden. useIsPro() itself still reports whether the user
+// really has a store subscription, which the account-deletion warning needs.
+export const ALL_FREE = true
 let cached = null
 let cachedTier = null
 const listeners = new Set()
@@ -58,7 +63,7 @@ export function useIsBusinessPro() {
     return () => { tierListeners.delete(setTier) }
   }, [])
   useFocusEffect(useCallback(() => { refresh() }, []))
-  return BUSINESS_TIERS.includes(tier)
+  return ALL_FREE || BUSINESS_TIERS.includes(tier)
 }
 
 /** Returns the raw account_type string (null while unknown). */

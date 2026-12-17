@@ -9,6 +9,7 @@ for review (managed publishing is off, so it goes live as soon as Google approve
 
 Auth: Application Default Credentials (keyless Workload Identity login in GitHub Actions).
 """
+import glob
 import os
 import sys
 
@@ -61,6 +62,15 @@ def main(vc=None, track=None):
         ok(s.post(f"{UPLOAD}/edits/{edit}/listings/{LANG}/icon?uploadType=media",
                   data=f.read(), headers={"Content-Type": "image/png"}), "upload icon")
     print("icon replaced")
+
+    shots = sorted(glob.glob("store-assets/next-release-panorama/play-*.png"))
+    if shots:
+        ok(s.delete(f"{E}/listings/{LANG}/phoneScreenshots"), "clear phone screenshots")
+        for path in shots:
+            with open(path, "rb") as f:
+                ok(s.post(f"{UPLOAD}/edits/{edit}/listings/{LANG}/phoneScreenshots?uploadType=media",
+                          data=f.read(), headers={"Content-Type": "image/png"}), f"upload {os.path.basename(path)}")
+        print(f"phone screenshots replaced ({len(shots)})")
 
     current = ok(s.get(f"{E}/tracks/{track}"), f"get {track} track")
     for r in current.get("releases", []):
