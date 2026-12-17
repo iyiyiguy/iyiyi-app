@@ -71,3 +71,4 @@ export function useAccountTier() {
   useFocusEffect(useCallback(() => { refresh() }, []))
   return tier
 }
+// Rebuild trigger: iOS build 336 (previous runner capacity failure)
