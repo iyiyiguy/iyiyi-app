@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import { apiJson } from './api'
-import { ALL_FREE } from './useIsPro'
 
 // Business Pro entitlement for the Business tools screens.
 //
@@ -12,7 +11,7 @@ import { ALL_FREE } from './useIsPro'
 //   status: 'loading' | 'business' | 'not_business' | 'error'
 //   profile: the /api/profiles/me row (username, display_name, bio, social_links, ...)
 export const BUSINESS_TIERS = ['business', 'business_pro']
-export const isBusinessTier = (tier) => ALL_FREE || BUSINESS_TIERS.includes(tier)
+export const isBusinessTier = (tier) => BUSINESS_TIERS.includes(tier)
 
 let cachedProfile = null
 

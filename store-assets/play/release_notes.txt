@@ -1,5 +1,4 @@
 iYiYi 1.5.0:
-• Everything is now free: no subscription needed
 • Studio: drum machine + sampler, 8 kits, Auto beats, Jersey Club flip
 • Export beats as sounds; add sounds while you shoot
 • Video editor: trim, crop, captions, sound volume

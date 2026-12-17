@@ -1,5 +1,4 @@
 iYiYi 1.5.0 — make music and better videos:
-• Everything in iYiYi is now free: no subscription needed
 • Studio: a drum machine and sampler with 16 pads, 8 kits (Trap, Boom Bap, House, Lo-fi, ATL 808, Church Keys, Piano Bells, Jersey Club), step sequencer and Auto beats
 • Sample any sound: auto-chop it onto pads, fine-tune every chop, or press Jersey Club flip for an instant beat
 • Export your beats as sounds, private or public, with tags; public sounds are copyright-checked

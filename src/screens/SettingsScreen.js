@@ -233,6 +233,7 @@ export default function SettingsScreen({ navigation }) {
 
         <GlassPanel radius={radii.lg} style={styles.card}>
           <Row label={t('language')} value={languageName(lang)} onPress={() => navigation.navigate('Language')} />
+          <Row label="⭐ iYiYi Pro" onPress={() => navigation.navigate('Subscription')} />
           <Row label={t('manage_subs')} onPress={() => Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => openLink(MANAGE_SUBSCRIPTIONS_URL))} />
           <Row label={t('arcade')} onPress={() => navigation.popTo('Tabs', { screen: 'Games' })} />
           <Row label={t('viewers')} onPress={() => navigation.navigate('Viewers')} />

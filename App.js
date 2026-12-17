@@ -41,8 +41,6 @@ import MyProfileScreen from './src/screens/MyProfileScreen'
 import MapScreen from './src/screens/MapScreen'
 import SettingsScreen from './src/screens/SettingsScreen'
 import SubscriptionScreen from './src/screens/SubscriptionScreen'
-import { ALL_FREE } from './src/lib/useIsPro'
-// Everything in iYiYi is free (switch: ALL_FREE in src/lib/useIsPro.js). Build retry after a GitHub macOS runner timeout.
 import UserProfileScreen from './src/screens/UserProfileScreen'
 import BlockedUsersScreen from './src/screens/BlockedUsersScreen'
 import GlassesScreen from './src/screens/GlassesScreen'
@@ -402,7 +400,7 @@ export default function App() {
           n += 1
           await AsyncStorage.setItem(launchesKey(userId), String(n))
         }
-        if (!cancelled && !ALL_FREE && n >= 2) setShowPaywall(true)
+        if (!cancelled && n >= 2) setShowPaywall(true)
       } catch {}
     })()
     return () => { cancelled = true }
