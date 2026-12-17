@@ -6,9 +6,17 @@
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./public",
+    "run_worker_first": true,
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  // Custom domains attached to this Worker. Keep every one listed here: a deploy removes any
+  // custom domain that is not in this list. shop.iyiyi.xyz redirects to /shop (see worker.js).
+  "routes": [
+    { "pattern": "iyiyi.xyz", "custom_domain": true },
+    { "pattern": "www.iyiyi.xyz", "custom_domain": true },
+    { "pattern": "shop.iyiyi.xyz", "custom_domain": true }
+  ],
   "vars": {
     "SUPABASE_URL": "https://sqsjwcsrgcgcpxccxedp.supabase.co",
     "MAIL_FROM": "reports@iyiyi.xyz",

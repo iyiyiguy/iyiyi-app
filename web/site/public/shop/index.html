@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iYiYi Shop</title>
+<meta name="description" content="iYiYi streetwear tees. $65, free worldwide shipping, made to order.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="iYiYi">
+<meta property="og:title" content="iYiYi Shop">
+<meta property="og:description" content="Streetwear tees. $65 with free worldwide shipping.">
+<meta property="og:url" content="https://iyiyi.xyz/shop/">
+<meta property="og:image" content="https://iyiyi.xyz/shop/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://iyiyi.xyz/shop/og.jpg">
+<link rel="canonical" href="https://iyiyi.xyz/shop/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:12px/1.5 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:2}
+a{color:inherit;text-decoration:none}
+nav{display:flex;gap:24px;align-items:center}
+button{font:inherit;text-transform:uppercase;letter-spacing:inherit;border:1px solid #ccc;background:#fff;color:#000;padding:10px 14px;cursor:pointer}
+button:hover{border-color:#000}
+.dark{background:#000;color:#fff;border-color:#000;padding:16px}.dark:hover{opacity:.85}
+#cartbtn{border:0;padding:0}
+footer{border-top:1px solid #eee;padding:40px 24px 56px;display:flex;flex-direction:column;align-items:center;gap:18px;color:#777;text-align:center}footer div{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;color:#000}footer a:hover,nav a:hover{text-decoration:underline}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:40px 16px;padding:16px 24px 96px}
+.card{position:relative;text-align:center}
+.card .im{position:relative;display:block;aspect-ratio:1;background:#f6f6f6;overflow:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.card .bk{opacity:0}
+.card:hover .bk{opacity:1}
+.card .qv{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border:1px solid #000;padding:10px;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .qv{opacity:1;transform:none}
+.card p{margin-top:12px}.card span{color:#777}
+#product{display:none;grid-template-columns:3fr 2fr;gap:48px;padding:24px;align-items:start;max-width:1200px;margin:0 auto}
+#gal{display:grid;grid-template-columns:72px 1fr;gap:12px}
+#thumbs{display:flex;flex-direction:column;gap:8px}
+#thumbs img{width:72px;height:72px;object-fit:cover;background:#f6f6f6;border:1px solid transparent;cursor:pointer}
+#thumbs img.on{border-color:#000}
+#pimg{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f6f6}
+.info{display:flex;flex-direction:column;gap:18px;max-width:360px}
+h1{font-size:16px;font-weight:500}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:48px;padding:10px 0}
+.sizes button.on{background:#000;color:#fff;border-color:#000}
+.note{color:#777}.err{color:#c00;min-height:1.5em}
+.crumb{padding:0 24px 8px;color:#777}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:5}
+#ov.open{display:block}
+#qvm{position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;width:min(900px,94vw);max-height:92vh;overflow:auto;display:none;grid-template-columns:1fr 1fr;gap:24px;padding:24px}
+#qvm.open{display:grid}
+#qvm img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f6f6}
+.x{position:absolute;top:8px;right:8px;border:0;font-size:20px;padding:6px 10px}
+#drawer{position:fixed;z-index:6;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer h2{font-size:14px;font-weight:500;padding:20px 24px;border-bottom:1px solid #eee}
+#items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #eee}
+.it img{width:72px;height:72px;object-fit:contain;background:#f6f6f6}
+.it .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.it .row button{padding:2px 9px}
+.it .rm{border:0;color:#777;text-decoration:underline;padding:2px}
+#foot{padding:20px 24px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:12px}
+#foot .t{display:flex;justify-content:space-between;font-size:14px}
+#loader{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:9;animation:out .4s ease .7s forwards}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(max-width:700px){#grid{grid-template-columns:1fr 1fr;padding:8px 12px 64px;gap:28px 10px}#product{grid-template-columns:1fr;gap:24px}#gal{grid-template-columns:1fr}#thumbs{flex-direction:row;order:2}#qvm{grid-template-columns:1fr}.card .qv{display:none}}
+@media(hover:none){.card:hover .bk{opacity:0}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}*{transition:none!important}}
+</style></head><body>
+<div id="loader">iYiYi</div>
+<header><a href="/">&larr; iYiYi Home</a><nav><a href="#">Shop all</a><a href="/portfolio/">Portfolio</a><button id="cartbtn">Cart (<span id="cnt">0</span>)</button></nav></header>
+<main id="grid"></main>
+<main id="product"><div id="gal"><div id="thumbs"></div><img id="pimg" alt=""></div>
+<div class="info"><h1 id="pname"></h1><p>$65.00 &middot; Free shipping</p><p id="pdesc" class="note"></p>
+<div class="sizes" id="psz"></div><p class="err" id="perr"></p>
+<button class="dark" id="padd">Add to cart</button><p class="note">Ships worldwide in 10&ndash;25 business days. Made to order, so no returns on sizing.</p></div></main>
+<footer><p>iYiYi &mdash; made to order, ships worldwide</p><div><a href="https://www.instagram.com/iyiyiapp" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@iyiyiguy" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@iYiYiapp" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/iyiyiguy" target="_blank" rel="noopener">X</a></div><a href="/">iyiyi.xyz</a></footer>
+<div id="ov"></div>
+<div id="qvm"><button class="x" id="qx">&times;</button><img id="qimg" alt=""><div class="info"><h1 id="qname"></h1><p>$65.00 &middot; Free shipping</p><p id="qdesc" class="note"></p><div class="sizes" id="qsz"></div><p class="err" id="qerr"></p><button class="dark" id="qadd">Add to cart</button><a href="#" id="qfull" class="note" style="text-decoration:underline">View full details</a></div></div>
+<aside id="drawer"><h2>Your cart <button class="x" id="dx">&times;</button></h2><div id="items"></div>
+<div id="foot"><div class="t"><span>Subtotal</span><b id="sub">$0</b></div><p class="note">Shipping is free.</p><button class="dark" id="co">Checkout</button><p class="note" id="conote"></p></div></aside>
+<script>
+const P=[{"n": "Inu Inu Shirt", "i": "/shop/img/96c9389fa6904a6cba998af22614ffaf.jpg", "b": "/shop/img/96c9389fa6904a6cba998af22614ffaf-back.jpg", "m": ["/shop/img/96c9389fa6904a6cba998af22614ffaf-m1.jpg", "/shop/img/96c9389fa6904a6cba998af22614ffaf-m2.jpg"], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/00weVfgJae7847s8Nm9k401"}, {"n": "Streetwear Pepe Shirt V2", "i": "/shop/img/6089f812fcb740a9b6e53cf873d106b9.jpg", "b": "/shop/img/6089f812fcb740a9b6e53cf873d106b9-back.jpg", "m": [], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/00wdRb78Afbc6fAd3C9k403"}, {"n": "CFTC Clarity Act Shirt", "i": "/shop/img/17a88ea8c55c4ed7b1a17e15e3f322a4.jpg", "b": "/shop/img/17a88ea8c55c4ed7b1a17e15e3f322a4-back.jpg", "m": ["/shop/img/17a88ea8c55c4ed7b1a17e15e3f322a4-m1.jpg"], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/eVq3cxeB2aUW7jEe7G9k404"}, {"n": "Hyperliquid HYPE Shirt V4", "i": "/shop/img/790c2a583b5e4276a6b470709387a42f.jpg", "b": "/shop/img/790c2a583b5e4276a6b470709387a42f-back.jpg", "m": [], "c": "Sky Blue", "s": ["S", "M", "L", "XL", "2XL"], "f": "Mineral wash boxy cotton tee", "u": "https://buy.stripe.com/5kQ8wR9gI8MOcDYd3C9k409"}, {"n": "Hyperliquid HYPE Shirt V6", "i": "/shop/img/3483b66cb46943dda672a46e6381e759.jpg", "b": "/shop/img/3483b66cb46943dda672a46e6381e759-back.jpg", "m": [], "c": "Black", "s": ["S", "M", "L", "XL", "2XL"], "f": "Mineral wash boxy cotton tee", "u": "https://buy.stripe.com/5kQ8wR78A2oq0Vg1kU9k40a"}, {"n": "Hyperliquid HYPE Shirt V5", "i": "/shop/img/a6940e4c68464e7f833b139287f03a31.jpg", "b": "/shop/img/a6940e4c68464e7f833b139287f03a31-back.jpg", "m": ["/shop/img/a6940e4c68464e7f833b139287f03a31-m1.jpg"], "c": "Purple", "s": ["S", "M", "L", "XL", "2XL"], "f": "Mineral wash boxy cotton tee", "u": "https://buy.stripe.com/8x228t2Sk2oqfQa0gQ9k40b"}, {"n": "Shiba Inu Shirt", "i": "/shop/img/2875e52bf8ae4f21920f149e5d240b06.jpg", "b": "/shop/img/2875e52bf8ae4f21920f149e5d240b06-back.jpg", "m": ["/shop/img/2875e52bf8ae4f21920f149e5d240b06-m1.jpg", "/shop/img/2875e52bf8ae4f21920f149e5d240b06-m2.jpg", "/shop/img/2875e52bf8ae4f21920f149e5d240b06-m3.jpg"], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/14A3cxcsU5AC6fAd3C9k405"}, {"n": "Inu Inu Shirt V3", "i": "/shop/img/09169e18e3594eb3b9df9fb8df8d9da2.jpg", "b": "/shop/img/09169e18e3594eb3b9df9fb8df8d9da2-back.jpg", "m": ["/shop/img/09169e18e3594eb3b9df9fb8df8d9da2-m1.jpg"], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/9B6bJ364w4wybzU8Nm9k402"}, {"n": "Purr x Hyperliquid Shirt", "i": "/shop/img/cc4e1d7d68d84554b3a4b308cde66508.jpg", "b": "/shop/img/cc4e1d7d68d84554b3a4b308cde66508-back.jpg", "m": [], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/fZuaEZ3Wo5ACbzUd3C9k406"}, {"n": "Hyperliquid HYPE Shirt V3", "i": "/shop/img/1b9b5a16fa96472ebb8e9ce108062a4d.jpg", "b": "/shop/img/1b9b5a16fa96472ebb8e9ce108062a4d-back.jpg", "m": [], "c": "Black", "s": ["S", "M", "L", "XL", "2XL"], "f": "Mineral wash boxy cotton tee", "u": "https://buy.stripe.com/8x26oJ64w9QS1Zk3t29k40c"}, {"n": "Hyperliquid HYPE Shirt", "i": "/shop/img/e304dd0033fd4938bb12ff617daa86f2.jpg", "b": "/shop/img/e304dd0033fd4938bb12ff617daa86f2-back.jpg", "m": ["/shop/img/e304dd0033fd4938bb12ff617daa86f2-m1.jpg", "/shop/img/e304dd0033fd4938bb12ff617daa86f2-m2.jpg", "/shop/img/e304dd0033fd4938bb12ff617daa86f2-m3.jpg"], "c": "White", "s": ["S", "M", "L", "XL", "2XL"], "f": "Mineral wash boxy cotton tee", "u": "https://buy.stripe.com/cNibJ3boQgfgavQ4x69k40d"}, {"n": "Wiki Cat Shirt", "i": "/shop/img/82eec0670657453c8244547e21f7a75b.jpg", "b": "/shop/img/82eec0670657453c8244547e21f7a75b-back.jpg", "m": [], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/4gM14p64wbZ09rMd3C9k407"}, {"n": "Bearableguy123 - XRP Army Shirt", "i": "/shop/img/98dc0cc43a8440ec837f9d2ed29a6b3d.jpg", "b": "/shop/img/98dc0cc43a8440ec837f9d2ed29a6b3d-back.jpg", "m": [], "c": "White", "s": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"], "f": "Unisex oversized cotton tee", "u": "https://buy.stripe.com/fZu28t9gI5ACgUe8Nm9k408"}];
+const $=id=>document.getElementById(id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('iyiyi_cart')||'[]').filter(x=>P[x.p])}catch(e){}
+const save=()=>{try{localStorage.setItem('iyiyi_cart',JSON.stringify(cart))}catch(e){}};
+P.forEach((p,k)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<a class="im" href="#${k}"><img src="${p.i}" alt="${p.n}" loading="lazy"><img class="bk" src="${p.b}" alt="" loading="lazy"></a><button class="qv" data-k="${k}">Quick view</button><p><a href="#${k}">${p.n}</a><br><span>$65 &middot; Free shipping</span></p>`;$('grid').append(d)});
+document.querySelectorAll('.qv').forEach(b=>b.onclick=()=>openQV(+b.dataset.k));
+function sizeBtns(box,p,get,set){box.innerHTML='';p.s.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.className=get()===s?'on':'';b.onclick=()=>{set(s);[...box.children].forEach(c=>c.className=c.textContent===s?'on':'')};box.append(b)})}
+let cur=null,ps=null,qk=null,qs=null;
+function route(){const h=location.hash.slice(1);cur=h===''?null:P[+h];
+$('grid').style.display=cur?'none':'grid';$('product').style.display=cur?'grid':'none';scrollTo(0,0);
+if(!cur)return;ps=null;$('perr').textContent='';$('pimg').src=cur.i;$('pname').textContent=cur.n;$('pdesc').textContent=cur.f+' / '+cur.c;
+$('thumbs').innerHTML='';[cur.i,cur.b,...cur.m].forEach((u,j)=>{const t=document.createElement('img');t.src=u;t.alt=j==0?'Front':j==1?'Back':'On model';t.className=j?'':'on';t.onclick=()=>{$('pimg').src=u;[...$('thumbs').children].forEach(c=>c.className=c===t?'on':'')};$('thumbs').append(t)});
+sizeBtns($('psz'),cur,()=>ps,s=>{ps=s;$('perr').textContent=''})}
+$('padd').onclick=()=>{if(!ps){$('perr').textContent='Please choose a size';return}add(P.indexOf(cur),ps)};
+function openQV(k){qk=k;qs=null;const p=P[k];$('qimg').src=p.i;$('qname').textContent=p.n;$('qdesc').textContent=p.f+' / '+p.c;$('qerr').textContent='';$('qfull').href='#'+k;
+sizeBtns($('qsz'),p,()=>qs,s=>{qs=s;$('qerr').textContent=''});
+let f=0;$('qimg').onclick=()=>{f^=1;$('qimg').src=f?p.b:p.i};$('qimg').style.cursor='pointer';$('qimg').title='Click to see the back';
+$('ov').className='open';$('qvm').className='open'}
+$('qadd').onclick=()=>{if(!qs){$('qerr').textContent='Please choose a size';return}add(qk,qs);closeAll();openCart()};
+$('qfull').onclick=closeAll;
+function add(p,s){const e=cart.find(x=>x.p===p&&x.s===s);e?e.q++:cart.push({p,s,q:1});save();render();openCart()}
+function closeAll(){['ov','qvm','drawer'].forEach(i=>$(i).classList.remove('open'));$('ov').className=''}
+function openCart(){$('ov').className='open';$('qvm').classList.remove('open');$('drawer').classList.add('open')}
+$('ov').onclick=closeAll;$('qx').onclick=closeAll;$('dx').onclick=closeAll;$('cartbtn').onclick=openCart;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+function render(){const n=cart.reduce((a,x)=>a+x.q,0);$('cnt').textContent=n;$('sub').textContent='$'+n*65;
+$('items').innerHTML=cart.length?'':'<p class="note" style="padding:24px 0">Your cart is empty.</p>';
+cart.forEach((x,i)=>{const p=P[x.p],d=document.createElement('div');d.className='it';
+d.innerHTML=`<img src="${p.i}" alt=""><div><a href="#${x.p}">${p.n}</a><br><span class="note">Size ${x.s} &middot; $65</span><div class="row"><button data-d="-1">&minus;</button><span>${x.q}</span><button data-d="1">+</button><button class="rm">Remove</button></div></div>`;
+d.querySelector('a').onclick=closeAll;
+d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{x.q+=+b.dataset.d;if(x.q<1)cart.splice(i,1);save();render()});
+d.querySelector('.rm').onclick=()=>{cart.splice(i,1);save();render()};$('items').append(d)});
+$('co').disabled=!cart.length;
+$('conote').textContent=cart.length>1?'Each style is checked out separately, one after the other. Choose the same size on the payment page.':cart.length?'You will pick your size and enter your address on the secure Stripe page.':''}
+$('co').onclick=()=>{if(!cart.length)return;const x=cart[0];location.href=P[x.p].u+'?prefilled_quantity='+x.q;
+cart.shift();save()};
+addEventListener('hashchange',()=>{closeAll();route()});route();render();
+</script></body></html>
