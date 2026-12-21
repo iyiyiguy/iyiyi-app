@@ -385,6 +385,12 @@
     .strip::-webkit-scrollbar { display: none; }
     .strip img { flex: 0 0 216px; scroll-snap-align: start; border-radius: 22px; box-shadow: 0 20px 48px rgba(50, 40, 100, 0.22); }
 
+    /* Videos */
+    .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+    .vid { position: relative; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 16 / 9; background: #0c0c12; box-shadow: 0 2px 4px rgba(20, 20, 25, 0.05), 0 18px 44px rgba(50, 40, 100, 0.16); }
+    .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 800px) { .vids { grid-template-columns: 1fr; } }
+
     /* Shop */
     .tees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 34px; }
     .tee { display: block; }
@@ -762,6 +768,20 @@
           <img src="/img/shot-map.webp" alt="Live map showing nearby people and businesses" loading="lazy" width="216" height="468" />
           <img src="/img/shot-laser.webp" alt="Real-world Laser Tag game on iPhone" loading="lazy" width="216" height="468" />
           <img src="/img/shot-arcade.webp" alt="iYiYi Arcade of real-world games" loading="lazy" width="216" height="468" />
+        </div>
+      </section>
+
+      <!-- Videos -->
+      <section id="videos">
+        <div class="sec-head rv">
+          <span class="mono">Watch</span>
+          <div>
+            <h2>The latest from our studio.</h2>
+          </div>
+        </div>
+        <div class="vids">
+          <div class="vid rv"><iframe src="https://www.youtube-nocookie.com/embed/bWjDjCqoHmE" title="Wendy Ortiz — Out of Puffs — Short Film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="vid rv"><iframe src="https://www.youtube-nocookie.com/embed/McC-Q9xEtbw" title="Hellcat Film — Blender and Claude" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         </div>
       </section>
 
