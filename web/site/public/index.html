@@ -179,285 +179,300 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --ink: #07080f;
-      --text: #f2f3fa;
-      --muted: rgba(242, 243, 250, 0.68);
-      --faint: rgba(242, 243, 250, 0.42);
-      --glass-strong: rgba(255, 255, 255, 0.10);
-      --edge: rgba(255, 255, 255, 0.14);
+      --paper: #e9e7f1;
+      --card: #f8f7fc;
+      --ink: #141419;
+      --muted: rgba(20, 20, 25, 0.6);
+      --faint: rgba(20, 20, 25, 0.4);
+      --rule: rgba(20, 20, 25, 0.12);
+      --rule-soft: rgba(20, 20, 25, 0.08);
       --pink: #ff4fa3;
       --violet: #8f5bff;
-      --cyan: #3fd6ff;
-      --lime: #a6ff4f;
-      --brand: linear-gradient(135deg, var(--pink), var(--violet));
-      --arcade: linear-gradient(135deg, var(--cyan), #7a5bff);
-      --radius: 22px;
-      --spring: cubic-bezier(0.175, 0.885, 0.32, 1.6);
+      --cyan: #39c2ff;
+      --display: "Space Grotesk", Inter, -apple-system, sans-serif;
+      --body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --r-lg: 28px;
+      --r-md: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--ink); color: var(--text); line-height: 1.5;
+      font-family: var(--body); color: var(--ink); line-height: 1.55;
+      background:
+        radial-gradient(1100px 700px at 78% -200px, rgba(166, 142, 255, 0.4), transparent 62%),
+        radial-gradient(900px 640px at 6% 2%, rgba(133, 224, 255, 0.3), transparent 60%),
+        radial-gradient(1100px 900px at 94% 86%, rgba(255, 158, 210, 0.22), transparent 65%),
+        linear-gradient(180deg, #edecf4, var(--paper) 46%, #e2e0ec);
       -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .aura span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
-    .aura span:nth-child(1) { width: 560px; height: 560px; background: #ff3d9a; top: -180px; left: -140px; }
-    .aura span:nth-child(2) { width: 600px; height: 600px; background: #5b4bff; top: 18%; right: -220px; animation-delay: -6s; }
-    .aura span:nth-child(3) { width: 520px; height: 520px; background: #1fb6ff; bottom: -220px; left: 22%; opacity: .34; animation-delay: -12s; }
-    .aura span:nth-child(4) { width: 420px; height: 420px; background: #a6ff4f; top: 55%; left: -160px; opacity: .14; animation-delay: -16s; }
-    @keyframes drift { to { transform: translate(60px, 40px) scale(1.08); } }
-    .aura::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 26px 26px; }
-    .wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
-    .glass {
-      position: relative; isolation: isolate; overflow: hidden;
-      background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius);
-      box-shadow: 0 6px 6px rgba(0,0,0,.18), 0 0 24px rgba(0,0,0,.12), 0 24px 60px rgba(0,0,0,.35);
-    }
-    .glass::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-      background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 45%, rgba(255,255,255,.09));
-      backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
-    }
-    .lg .glass::before { filter: url(#glass-distortion); }
-    .glass::after {
-      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-      box-shadow: inset 2px 2px 1px 0 rgba(255,255,255,.42), inset -1px -1px 1px 1px rgba(255,255,255,.22);
-      background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.14), transparent 60%);
-    }
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .glass::before { background: rgba(20,22,40,.85); }
-    }
-    .lift { transition: transform .6s var(--spring), border-color .3s ease, box-shadow .3s ease; }
-    .lift:hover { transform: translateY(-4px) scale(1.012); border-color: rgba(255,255,255,.34); }
-    header { position: sticky; top: 0; z-index: 20; padding: 14px 0; }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 14px; border-radius: 999px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.5px; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; }
-    .nav { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); font-weight: 500; }
-    .nav a:hover { color: var(--text); }
-    .socials { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-    .soc { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--muted);
-      transition: transform .4s var(--spring), color .2s ease, background .2s ease; }
-    .soc svg { width: 18px; height: 18px; }
-    .soc:hover { transform: scale(1.12); color: #fff; background: rgba(255,255,255,.1); }
-    .soc.ig:hover { color: #ff4fa3; } .soc.yt:hover { color: #ff3b3b; } .soc.tt:hover { color: #3fd6ff; } .soc.fb:hover { color: #5b8cff; }
-    .foot-soc { display: flex; flex-wrap: wrap; gap: 10px 18px; width: 100%; margin-top: 4px; }
-    .foot-soc a { display: inline-flex; align-items: center; gap: 7px; }
-    .foot-soc svg { width: 16px; height: 16px; }
-    .tees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
-    .tee { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 22px; text-align: center; font-size: 14px; color: var(--text); text-decoration: none; }
-    .tee span:last-child { color: var(--muted); font-size: 13px; }
-    .tim { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 6px; }
-    .tim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s; }
-    .tim .tb { opacity: 0; } .tee:hover .tb { opacity: 1; }
-    @media (max-width: 800px) { .tees { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 1080px) { .nav { gap: 18px; font-size: 13px; } }
-    @media (max-width: 960px) { .nav { display: none; } }
-    /* Language menu (stays visible on phones; the nav links hide under 960px) */
-    header .bar { overflow: visible; }
-    .lang { position: relative; flex-shrink: 0; font-size: 13px; font-weight: 600; }
-    .lang summary { list-style: none; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 9px; border-radius: 999px;
-      color: var(--muted); cursor: pointer; user-select: none; -webkit-user-select: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
-    .lang summary::-webkit-details-marker { display: none; }
-    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.1); }
-    .lang summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-    .lang .globe { width: 17px; height: 17px; }
-    .lang .chev { width: 10px; height: 10px; opacity: .7; transition: transform .25s ease; }
-    .lang[open] .chev { transform: rotate(180deg); }
-    .lang-list { position: absolute; top: calc(100% + 12px); inset-inline-end: -6px; z-index: 40; list-style: none; min-width: 186px;
-      max-height: min(72vh, 480px); overflow-y: auto; padding: 6px; border-radius: 18px;
-      background: rgba(15,16,30,.94); border: 1px solid rgba(255,255,255,.16);
-      box-shadow: 0 22px 60px rgba(0,0,0,.6), inset 1px 1px 0 rgba(255,255,255,.12);
-      backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); }
-    .lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 12px; border-radius: 12px;
-      color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0; }
-    .lang-list a:hover, .lang-list a:focus-visible { background: rgba(255,255,255,.09); color: var(--text); outline: none; }
-    .lang-list a[aria-current="true"] { color: var(--text); font-weight: 700; }
-    .lang-list a[aria-current="true"]::after { content: "\2713"; color: var(--pink); }
-    @media (max-width: 640px) { .lang summary { padding: 0 7px; gap: 4px; } .lang .chev { display: none; } }
-    /* Small phones: brand, language menu and button never shrink; social icons that don't fit wrap onto a hidden row */
-    .brand, .actions { flex-shrink: 0; }
-    .socials { min-width: 0; flex-wrap: wrap; justify-content: flex-end; height: 34px; overflow: hidden; }
-    @media (max-width: 640px) { .socials { height: 30px; } }
-    @media (max-width: 380px) { .bar { gap: 8px; } .actions .btn { padding: 0 12px; } }
-    @media (max-width: 340px) { .socials { display: none; } .lang { margin-inline-start: auto; } }
-    .actions { display: flex; align-items: center; gap: 8px; }
+    .shell { width: min(1280px, 100% - 32px); margin: 0 auto; }
+    .mono { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--faint); }
+
+    /* ---------- Header ---------- */
+    header { position: sticky; top: 0; z-index: 50; transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+    .scrolled header { background: rgba(248, 247, 252, 0.78); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 1px 0 var(--rule-soft); }
+    .bar { display: flex; align-items: center; gap: 22px; padding: 16px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.4px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--muted); margin: 0 auto; counter-reset: n; }
+    .nav a { counter-increment: n; white-space: nowrap; transition: color 0.2s ease; }
+    .nav a::before { content: "0" counter(n); font-family: var(--mono); font-size: 9px; color: var(--faint); margin-right: 7px; vertical-align: 4px; letter-spacing: 0; }
+    .nav a:hover { color: var(--ink); }
+    .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px;
-      border-radius: 999px; font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer; border: 0; color: var(--text);
-      transition: transform .5s var(--spring), box-shadow .3s ease, background .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 20px;
+      border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; cursor: pointer; border: 0;
+      font-family: var(--body); transition: transform 0.3s var(--ease), box-shadow 0.25s ease, background-color 0.2s ease;
     }
-    .btn:hover { transform: scale(1.04); }
-    .btn:active { transform: scale(.95); }
-    .btn-launch { background: var(--brand); color: #fff;
-      box-shadow: inset 2px 2px 1px rgba(255,255,255,.45), inset -1px -1px 1px rgba(255,255,255,.2), 0 8px 26px rgba(255,79,163,.35); }
-    .btn-launch:hover { box-shadow: 0 10px 34px rgba(255,79,163,.55); }
-    .btn-arcade { background: var(--arcade); color: #04121c;
-      box-shadow: inset 2px 2px 1px rgba(255,255,255,.55), inset -1px -1px 1px rgba(255,255,255,.2), 0 8px 26px rgba(63,214,255,.35); }
-    .btn-arcade:hover { box-shadow: 0 10px 34px rgba(63,214,255,.55); }
-    .btn-lg { height: 54px; padding: 0 26px; font-size: 16px; }
-    .btn svg { width: 18px; height: 18px; fill: currentColor; }
-    .hero { padding: 54px 0 20px; text-align: center; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); }
-    .pill i { width: 8px; height: 8px; border-radius: 50%; background: #3ef08b; box-shadow: 0 0 10px #3ef08b; }
-    h1 { font-size: clamp(42px, 7vw, 86px); line-height: .98; letter-spacing: -3px; font-weight: 900; margin: 20px auto 18px; max-width: 980px; }
-    .grad { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .grad-a { background: var(--arcade); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 auto; }
-    .stores { display: flex; gap: 10px; margin: 26px auto 0; justify-content: center; align-items: center; flex-wrap: wrap; }
-    .store { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px 0 14px; border-radius: 14px; }
-    .store svg { width: 22px; height: 22px; fill: #fff; }
-    .store small { display: block; font-size: 10px; color: var(--faint); line-height: 1; }
-    .store b { display: block; font-size: 15px; line-height: 1.15; }
-    .store.soon { opacity: .6; }
-    .worlds { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 34px 0 20px; }
-    .world { display: grid; grid-template-columns: minmax(0, 1fr) 250px; min-height: 520px; text-align: left; }
-    .world .copy { padding: 34px 10px 34px 32px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-    .world h2 { font-size: clamp(28px, 2.6vw, 36px); letter-spacing: -1.4px; line-height: 1.02; font-weight: 800; }
-    .world p { color: var(--muted); font-size: 16px; }
-    .world ul { list-style: none; display: grid; gap: 8px; margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
-    .world li::before { content: "\2726"; margin-right: 8px; }
-    .world.arc li::before { color: var(--cyan); }
-    .world.biz li::before { color: var(--pink); }
-    .world .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-    .world .shot { position: relative; align-self: end; justify-self: end; width: 230px; margin: 34px 20px -70px 0; transform: rotate(4deg); transition: transform .8s var(--spring); }
-    .world.biz .shot { transform: rotate(-4deg); }
-    .world:hover .shot { transform: rotate(0) translateY(-10px); }
-    .world .shot img { border-radius: 30px; box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.14); }
-    .world .kicker { font-size: 12px; }
-    .world.arc .kicker { color: var(--cyan); }
-    section { padding: 70px 0; }
-    .kicker { color: var(--pink); font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; }
-    h2.sec { font-size: clamp(30px, 4vw, 48px); letter-spacing: -1.6px; line-height: 1.06; font-weight: 800; margin: 10px 0 14px; }
-    .sub { color: var(--muted); max-width: 640px; font-size: 17px; }
-    .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-    .armory { margin-top: 34px; padding: 26px 0 22px; }
-    .rail { display: flex; gap: 14px; overflow-x: auto; padding: 4px 24px 14px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+    .btn-ink { background: var(--ink); color: #fff; box-shadow: 0 10px 24px rgba(20, 20, 25, 0.22); }
+    .btn-ink:hover { background: #24242c; }
+    .btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+    .btn-line:hover { background: rgba(20, 20, 25, 0.05); }
+    .btn-grad { background: linear-gradient(130deg, var(--pink), var(--violet)); color: #fff; box-shadow: 0 10px 26px rgba(143, 91, 255, 0.35); }
+    .btn-lg { height: 52px; padding: 0 28px; font-size: 15px; }
+    .btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* Language menu */
+    .lang { position: relative; flex-shrink: 0; font-size: 13px; font-weight: 600; }
+    .lang summary { list-style: none; display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 10px; border-radius: 999px; color: var(--muted); cursor: pointer; user-select: none; -webkit-user-select: none; white-space: nowrap; transition: background 0.2s ease, color 0.2s ease; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--ink); background: rgba(20, 20, 25, 0.06); }
+    .lang .globe { width: 16px; height: 16px; }
+    .lang .chev { width: 10px; height: 10px; opacity: 0.7; transition: transform 0.25s ease; }
+    .lang[open] .chev { transform: rotate(180deg); }
+    .lang-list { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 60; list-style: none; min-width: 180px; max-height: min(70vh, 460px); overflow-y: auto; padding: 6px; border-radius: 16px; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--rule-soft); box-shadow: 0 24px 60px rgba(50, 40, 100, 0.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 12px; border-radius: 10px; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .lang-list a:hover, .lang-list a:focus-visible { background: rgba(20, 20, 25, 0.05); color: var(--ink); outline: none; }
+    .lang-list a[aria-current="true"] { color: var(--ink); font-weight: 700; }
+    .lang-list a[aria-current="true"]::after { content: "\2713"; color: var(--violet); }
+
+    /* ---------- Hero sheet ---------- */
+    .hero-sheet {
+      position: relative; margin-top: 8px; border-radius: var(--r-lg); background: var(--card);
+      box-shadow: 0 2px 4px rgba(20, 20, 25, 0.04), 0 30px 80px rgba(50, 40, 100, 0.14);
+      overflow: hidden; padding: clamp(22px, 4vw, 48px);
+    }
+    .hero-top { display: flex; justify-content: space-between; gap: 24px; }
+    .spec { display: grid; gap: 3px; }
+    .spec span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); }
+    .spec b { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+    .spec.right { text-align: right; }
+    .hero-art { margin: clamp(18px, 3vw, 34px) auto; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(50, 40, 100, 0.22); }
+    .hero-art img { width: 100%; height: auto; }
+    .hero-sheet h1 {
+      font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; line-height: 0.99;
+      font-size: clamp(42px, 7.4vw, 104px); max-width: 13ch; margin-top: clamp(10px, 2vw, 22px);
+    }
+    .hero-sheet h1 em { font-style: normal; background: linear-gradient(120deg, var(--violet), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: clamp(20px, 3vw, 36px); flex-wrap: wrap; }
+    .hero-foot .lead { font-size: 16px; color: var(--muted); max-width: 46ch; }
+    .stores { display: flex; gap: 8px; flex-wrap: wrap; }
+    .store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 14px; border-radius: 14px; background: var(--ink); color: #fff; transition: transform 0.3s var(--ease), background-color 0.2s ease; }
+    .store:hover { transform: translateY(-2px); background: #24242c; }
+    .store svg { width: 20px; height: 20px; fill: #fff; }
+    .store small { display: block; font-size: 9.5px; color: rgba(255, 255, 255, 0.55); line-height: 1; }
+    .store b { display: block; font-size: 14px; line-height: 1.2; font-weight: 600; }
+    .store.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+    .store.alt:hover { background: rgba(20, 20, 25, 0.04); }
+    .store.alt svg { fill: var(--ink); }
+    .store.alt small { color: var(--faint); }
+
+    /* ---------- Marquee ---------- */
+    .tape { overflow: hidden; padding: 26px 0 10px; }
+    .tape-track { display: flex; gap: 48px; width: max-content; animation: tape 36s linear infinite; }
+    .tape span { font-family: var(--mono); font-size: 12px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+    .tape i { color: var(--violet); font-style: normal; }
+    @keyframes tape { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(56px, 8vw, 104px) 0 0; }
+    .sec-head { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; border-top: 1px solid var(--rule); padding-top: 18px; }
+    .sec-head h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(30px, 4vw, 52px); max-width: 20ch; }
+    .sec-head .sub { color: var(--muted); font-size: 16px; max-width: 58ch; margin-top: 12px; }
+    .sec-head .tail { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+    /* Numbered editorial rows */
+    .rows { margin-top: 34px; }
+    .row { display: grid; grid-template-columns: 180px 1fr 1.1fr auto; gap: 18px; align-items: center; border-top: 1px solid var(--rule-soft); padding: 26px 0; transition: background-color 0.25s ease; }
+    .row:hover { background: rgba(255, 255, 255, 0.45); }
+    .row .idx { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: 1.6px; }
+    .row h3 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -0.02em; }
+    .row p { color: var(--muted); font-size: 15px; max-width: 52ch; }
+    .row .thumb { width: 86px; height: 86px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 26px rgba(50, 40, 100, 0.2); }
+
+    /* Feature panels */
+    .panel { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(24px, 4vw, 56px); border-radius: var(--r-lg); overflow: hidden; margin-top: 34px; background: var(--card); box-shadow: 0 2px 4px rgba(20, 20, 25, 0.04), 0 30px 80px rgba(50, 40, 100, 0.12); }
+    .panel .copy { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .panel h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(30px, 3.6vw, 48px); }
+    .panel p { color: var(--muted); font-size: 16px; max-width: 48ch; }
+    .panel ul { list-style: none; display: grid; gap: 10px; margin: 4px 0; }
+    .panel li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15px; }
+    .panel li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 1.5px; background: var(--violet); }
+    .panel .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .panel .art { position: relative; min-height: 420px; display: flex; align-items: flex-end; justify-content: center; }
+    .panel .art img { width: min(300px, 72%); border-radius: 26px 26px 0 0; box-shadow: 0 30px 70px rgba(20, 20, 25, 0.35); }
+    .panel.ink { background: var(--ink); color: #f4f3f8; }
+    .panel.ink h2 { color: #fff; }
+    .panel.ink p, .panel.ink li { color: rgba(244, 243, 248, 0.68); }
+    .panel.ink li::before { background: var(--cyan); }
+    .panel.ink .mono { color: rgba(244, 243, 248, 0.45); }
+    .panel.ink .art { background: radial-gradient(520px 320px at 60% 100%, rgba(57, 194, 255, 0.2), transparent 70%); }
+    .panel.ink .btn-ink { background: #fff; color: var(--ink); }
+    .panel.ink .btn-ink:hover { background: #ecebf2; }
+
+    /* Games rail */
+    .rail-wrap { margin-top: 34px; }
+    .rail { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .rail::-webkit-scrollbar { display: none; }
-    .gun { flex: 0 0 230px; scroll-snap-align: start; padding: 18px 16px 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--edge); position: relative; overflow: hidden; }
-    .gun::before { content: ""; position: absolute; inset: auto -30% -60% -30%; height: 70%; background: radial-gradient(closest-side, rgba(63,214,255,.35), transparent); pointer-events: none; }
-    .gun img { height: 64px; width: auto; margin: 6px auto 14px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.6)); transition: transform .6s var(--spring); }
-    .gun:hover img { transform: translateY(-4px) scale(1.06) rotate(-3deg); }
-    .gun b { display: block; font-size: 15px; letter-spacing: -.3px; }
-    .gun span { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; }
-    .gun em { position: absolute; top: 12px; right: 12px; font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--edge); color: var(--muted); }
-    .gun.free em { background: rgba(166,255,79,.14); color: var(--lime); border-color: rgba(166,255,79,.3); }
-    .armory .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 24px 0; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
-    .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
-    .game { position: relative; aspect-ratio: 1 / 1.05; border-radius: var(--radius); overflow: hidden; display: block; }
-    .game img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--spring); }
-    .game:hover img { transform: scale(1.06); }
-    .game .meta { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 14px 16px; border-radius: 16px; }
-    .game .meta b { display: block; font-size: 18px; letter-spacing: -.4px; }
-    .game .meta span { font-size: 13px; color: var(--muted); }
-    .game .where { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
-    .bizgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; margin-top: 34px; }
-    .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .feats3 { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
-    @media (max-width: 980px) { .feats3 { grid-template-columns: 1fr 1fr; } }
-    .feat { padding: 20px; }
-    .feat .ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--glass-strong); border: 1px solid var(--edge); margin-bottom: 12px; font-size: 20px; }
-    .feat h3 { font-size: 17px; letter-spacing: -.3px; margin-bottom: 4px; }
-    .feat p { color: var(--muted); font-size: 14px; }
+    .gcard { flex: 0 0 272px; scroll-snap-align: start; }
+    .gcard .img { position: relative; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 1; box-shadow: 0 2px 4px rgba(20, 20, 25, 0.06), 0 18px 44px rgba(50, 40, 100, 0.16); }
+    .gcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+    .gcard:hover img { transform: scale(1.04); }
+    .gcard .tag { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; background: rgba(248, 247, 252, 0.9); color: var(--ink); padding: 5px 9px; border-radius: 999px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .gcard b { display: block; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.015em; margin: 14px 0 3px; }
+    .gcard span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; max-width: 30ch; }
+
+    /* Armory */
+    .guns { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 34px; }
+    .guns::-webkit-scrollbar { display: none; }
+    .gun { flex: 0 0 212px; scroll-snap-align: start; background: var(--card); border-radius: var(--r-md); padding: 18px 16px; position: relative; box-shadow: 0 2px 4px rgba(20, 20, 25, 0.04), 0 14px 36px rgba(50, 40, 100, 0.1); }
+    .gun img { height: 58px; width: auto; margin: 10px auto 16px; filter: drop-shadow(0 12px 20px rgba(50, 40, 100, 0.3)); transition: transform 0.5s var(--ease); }
+    .gun:hover img { transform: translateY(-4px); }
+    .gun b { display: block; font-family: var(--display); font-size: 15px; font-weight: 600; }
+    .gun span { display: block; font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+    .gun em { position: absolute; top: 12px; right: 12px; font-style: normal; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: rgba(20, 20, 25, 0.05); color: var(--muted); }
+    .gun.free em { background: rgba(25, 195, 125, 0.14); color: #0c7b4d; }
+    .guns-note { color: var(--muted); font-size: 14px; max-width: 72ch; margin-top: 4px; }
+
+    /* Editorial feature grid (studio, business) */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-top: 34px; }
+    .cell { border-top: 1px solid var(--rule-soft); padding: 20px 0 30px; }
+    .cell .idx { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: 1.4px; }
+    .cell h3 { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.015em; margin: 10px 0 6px; }
+    .cell p { color: var(--muted); font-size: 14.5px; }
+
+    /* Split with shots */
+    .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 34px; }
     .shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .shots2 img { border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12); }
-    .shots2 img:first-child { transform: translateY(26px); }
-    .strip { display: flex; gap: 16px; overflow-x: auto; padding: 10px 4px 20px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 30px; }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip img { flex: 0 0 240px; scroll-snap-align: start; border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-    .step { padding: 26px; }
-    .num { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: var(--brand); margin-bottom: 18px; }
-    .step h3 { font-size: 19px; letter-spacing: -.4px; margin-bottom: 6px; }
+    .shots2 img { border-radius: 22px; box-shadow: 0 24px 56px rgba(50, 40, 100, 0.25); }
+    .shots2 img:first-child { transform: translateY(24px); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 34px; }
+    .step { border-top: 1px solid var(--rule); padding-top: 20px; }
+    .step .big { font-family: var(--display); font-weight: 600; font-size: clamp(56px, 7vw, 96px); line-height: 1; letter-spacing: -0.04em; background: linear-gradient(160deg, var(--ink) 30%, rgba(20, 20, 25, 0.35)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .step h3 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 14px 0 6px; letter-spacing: -0.015em; }
     .step p { color: var(--muted); font-size: 15px; }
-    .final { text-align: center; padding: 60px 24px; position: relative; overflow: hidden; }
-    .final .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
-    .final img.icon { width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 18px; box-shadow: 0 16px 40px rgba(255,79,163,.35); }
+    .strip { display: flex; gap: 14px; overflow-x: auto; padding: 34px 0 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip img { flex: 0 0 216px; scroll-snap-align: start; border-radius: 22px; box-shadow: 0 20px 48px rgba(50, 40, 100, 0.22); }
+
+    /* Shop */
+    .tees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 34px; }
+    .tee { display: block; }
+    .tim { position: relative; display: block; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(20, 20, 25, 0.05), 0 16px 40px rgba(50, 40, 100, 0.12); }
+    .tim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.3s; }
+    .tim .tb { opacity: 0; }
+    .tee:hover .tb { opacity: 1; }
+    .tee b { display: block; font-family: var(--display); font-weight: 600; font-size: 15px; margin: 12px 0 2px; letter-spacing: -0.01em; }
+    .tee span { font-size: 13px; color: var(--muted); }
+
+    /* SEO articles */
+    .articles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 34px; }
+    .articles article { border-top: 1px solid var(--rule-soft); padding-top: 18px; }
+    .articles h3 { font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .articles p { color: var(--muted); font-size: 13.5px; line-height: 1.65; margin-bottom: 10px; }
+
     /* FAQ */
-    .faq-list { display: grid; gap: 14px; margin-top: 30px; max-width: 800px; }
-    .faq-item { padding: 22px 26px; cursor: pointer; }
-    .faq-item summary { font-size: 17px; font-weight: 700; letter-spacing: -.3px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .faq-item summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .3s ease; flex-shrink: 0; }
-    .faq-item[open] summary::after { transform: rotate(45deg); }
-    .faq-item p { color: var(--muted); font-size: 15px; margin-top: 12px; line-height: 1.6; }
+    .faq-list { margin-top: 26px; max-width: 880px; }
+    .faq-item { border-top: 1px solid var(--rule-soft); }
+    .faq-item:last-child { border-bottom: 1px solid var(--rule-soft); }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 4px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
     .faq-item summary::-webkit-details-marker { display: none; }
-    /* SEO content block */
-    .seo-content { margin-top: 40px; }
-    .seo-content article { padding: 30px 34px; margin-bottom: 20px; }
-    .seo-content h3 { font-size: 22px; letter-spacing: -.5px; margin-bottom: 10px; font-weight: 800; }
-    .seo-content p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
-    .seo-content p:last-child { margin-bottom: 0; }
-    footer { padding: 36px 0 50px; color: var(--faint); font-size: 13px; }
-    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
-    .foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    .foot a:hover { color: var(--text); }
-    @media (prefers-reduced-motion: reduce) { .btn, .lift, .world .shot, .gun img, .game img { transition: none; } .aura span { animation: none; } }
-    @media (max-width: 1000px) {
-      .worlds { grid-template-columns: 1fr; }
-      .world { min-height: 0; }
-      .games { grid-template-columns: 1fr 1fr; }
-      .bizgrid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
+    .faq-item summary::after { content: "+"; font-size: 22px; font-weight: 300; color: var(--faint); flex-shrink: 0; transition: transform 0.3s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { color: var(--muted); font-size: 15px; line-height: 1.65; padding: 0 4px 24px; max-width: 70ch; }
+    .faq-item p a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Final CTA */
+    .final { border-radius: var(--r-lg); background: var(--ink); color: #fff; text-align: center; padding: clamp(56px, 8vw, 104px) 24px; margin-top: clamp(56px, 8vw, 104px); position: relative; overflow: hidden; box-shadow: 0 40px 100px rgba(20, 20, 25, 0.35); }
+    .final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(760px 420px at 50% 115%, rgba(143, 91, 255, 0.4), transparent 65%), radial-gradient(520px 300px at 82% -10%, rgba(255, 79, 163, 0.18), transparent 60%); pointer-events: none; }
+    .final > * { position: relative; }
+    .final img.icon { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+    .final .mono { color: rgba(255, 255, 255, 0.45); }
+    .final h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-size: clamp(36px, 5.6vw, 72px); max-width: 16ch; margin: 14px auto 16px; }
+    .final .sub { color: rgba(255, 255, 255, 0.65); font-size: 16px; max-width: 52ch; margin: 0 auto; }
+    .final .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+    .final .btn-ink { background: #fff; color: var(--ink); }
+    .final .btn-line { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+    .final .btn-line:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* Footer */
+    footer { padding: clamp(40px, 6vw, 72px) 0 28px; }
+    .wordmark { font-family: var(--display); font-weight: 700; font-size: clamp(88px, 21vw, 290px); line-height: 0.8; letter-spacing: -0.045em; text-align: center; color: transparent; -webkit-text-stroke: 1.5px rgba(20, 20, 25, 0.22); user-select: none; }
+    .foot-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--rule-soft); margin-top: clamp(32px, 5vw, 56px); padding-top: 24px; font-size: 13px; color: var(--faint); }
+    .foot-grid nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-grid a:hover { color: var(--ink); }
+    .foot-soc { display: flex; gap: 16px; flex-wrap: wrap; }
+    .foot-soc a { display: inline-flex; align-items: center; gap: 7px; }
+    .foot-soc svg { width: 15px; height: 15px; }
+
+    /* Reveals */
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tape-track { animation: none; }
+      .js .rv { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 1100px) {
+      .nav { display: none; }
+      .row { grid-template-columns: 70px 1fr; }
+      .row p { grid-column: 2; }
+      .row .thumb { display: none; }
+      .sec-head { grid-template-columns: 1fr; gap: 8px; }
+      .grid3, .articles, .steps { grid-template-columns: 1fr 1fr; }
+      .panel { grid-template-columns: 1fr; }
+      .panel .art { min-height: 0; padding-top: 10px; }
+      .split { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .nav { display: none; }
-      .brand span { display: none; }
-      .actions .glass.btn { padding: 0 11px; }
-      .socials { gap: 0; }
-      .soc { width: 30px; height: 30px; }
-      .soc svg { width: 16px; height: 16px; }
-      .btn { height: 38px; padding: 0 14px; font-size: 13px; }
-      .btn-lg { height: 50px; padding: 0 22px; font-size: 15px; }
-      h1 { letter-spacing: -1.8px; }
-      .world { grid-template-columns: 1fr; }
-      .world .copy { padding: 26px 22px 6px; }
-      .world .shot { width: 70%; justify-self: center; margin: 10px auto -60px; transform: rotate(0); }
-      .world.biz .shot { transform: rotate(0); }
-      .games { grid-template-columns: 1fr; }
-      .feats { grid-template-columns: 1fr; }
+      .grid3, .articles, .steps, .tees { grid-template-columns: 1fr; }
+      .tees { grid-template-columns: 1fr 1fr; }
+      .hero-top .spec.right { display: none; }
+      .hero-foot { flex-direction: column; align-items: flex-start; }
+      .row { padding: 20px 0; }
+      .actions .btn-line { display: none; }
       .shots2 img:first-child { transform: none; }
-      section { padding: 50px 0; }
-      .gun { flex-basis: 200px; }
-      .seo-content article { padding: 22px 20px; }
     }
   </style>
-  <link rel="stylesheet" href="/liquid-glass.css" />
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
-      <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="turbulence" />
-      <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
-      <feDisplacementMap in="SourceGraphic" in2="softMap" scale="120" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
-  <div class="aura" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
   <header>
-    <div class="wrap">
-      <div class="glass bar">
-        <a class="brand" href="/"><img src="/img/icon.webp" alt="iYiYi app icon" width="36" height="36" /><span>iYiYi</span></a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/pitch">Pitch</a>
-          <a href="/music">Music</a>
-          <a href="#social-media-growth">Social Media Growth</a>
-          <a href="#arcade">Real-World Games</a>
-          <a href="#small-business">Small Business Tools</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="socials" aria-label="iYiYi on social media">
-          <a class="soc ig" href="https://instagram.com/iyiyiapp" target="_blank" rel="noopener" aria-label="Instagram @iyiyiapp" title="Instagram @iyiyiapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-          <a class="soc tt" href="https://www.tiktok.com/@iyiyiguy" target="_blank" rel="noopener" aria-label="TikTok @iyiyiguy" title="TikTok @iyiyiguy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-          <a class="soc yt" href="https://www.youtube.com/@iYiYiapp" target="_blank" rel="noopener" aria-label="YouTube @iYiYiapp" title="YouTube @iYiYiapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
-          <a class="soc yt" href="https://www.youtube.com/@iyiyiguy" target="_blank" rel="noopener" aria-label="YouTube @iyiyiguy" title="YouTube @iyiyiguy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
-          <a class="soc fb" href="https://www.facebook.com/profile.php?id=100076746220864" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
-        </div>
+    <div class="shell bar">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="iYiYi app icon" width="30" height="30" /><span>iYiYi</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#social-media-growth">Growth</a>
+        <a href="#arcade">Games</a>
+        <a href="#new">Studio</a>
+        <a href="#small-business">Business</a>
+        <a href="/music">Music</a>
+        <a href="/pitch">Pitch</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
         <details class="lang" id="lang-menu">
           <summary aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8z"/></svg><span>EN</span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
           <ul class="lang-list">
@@ -474,162 +489,174 @@
             <li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li>
           </ul>
         </details>
-        <div class="actions">
-          <a class="glass btn" href="/shop/">Shop</a>
-          <a class="btn btn-launch" href="https://app.iyiyi.xyz">Launch App ↗</a>
-        </div>
+        <a class="btn btn-line" href="/shop/">Shop</a>
+        <a class="btn btn-ink" href="https://app.iyiyi.xyz">Launch App ↗</a>
       </div>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="hero wrap">
-      <a class="glass pill" href="#new"><i></i> New in 1.5.0: Studio, sounds &amp; a video editor</a>
-      <h1>Grow your <span class="grad">social media</span> from the people <span class="grad-a">around you.</span></h1>
-      <p class="lead">The social media growth app for small businesses and creators. Get followers on Instagram, TikTok, YouTube and Snapchat from everyone within 150 feet. Plus real-world Laser Tag and Battle Royale games you play with your phone camera.</p>
-      <div class="stores">
-        <a class="glass store" href="https://apps.apple.com/app/id6445996160" aria-label="Download iYiYi on the App Store">
-          <svg viewBox="0 0 24 24"><path d="M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.9c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8 2.1-1.2 2.9-2.4c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.7-1-2.7-4.1zM14.1 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
-          <span><small>Download on the</small><b>App Store</b></span>
-        </a>
-        <a class="glass store" href="https://play.google.com/store/apps/details?id=com.iyiyi.app" aria-label="Get iYiYi on Google Play">
-          <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.4-9.7-9.4-9.7zm10.6 10.9 2.9-3-3.6-2.1-9-5.1 9.7 10.2zm3.9-2 3-1.7c.9-.5.9-1.4 0-1.9l-3-1.8-3.2 3.3 3.2 2.1zm-9.6 10.5 9-5.1 3.6-2.1-2.9-3-9.7 10.2z"/></svg>
-          <span><small>Get it on</small><b>Google Play</b></span>
-        </a>
-        <a class="glass store" href="/apk" aria-label="Download the iYiYi Android APK">
-          <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
-          <span><small>Android direct</small><b>Download APK</b></span>
-        </a>
-        <a class="glass store" href="https://app.iyiyi.xyz" aria-label="Open iYiYi on the web">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15.6 15.6 0 0 0-1.3-5.8A8 8 0 0 1 18.9 11zM12 4c1 1.2 2 3.6 2.4 7H9.6C10 7.6 11 5.2 12 4zM5.1 11a8 8 0 0 1 4.3-5.8A15.6 15.6 0 0 0 8.1 11h-3zm0 2h3a15.6 15.6 0 0 0 1.3 5.8A8 8 0 0 1 5.1 13zM12 20c-1-1.2-2-3.6-2.4-7h4.8c-.4 3.4-1.4 5.8-2.4 7zm2.6-1.2A15.6 15.6 0 0 0 15.9 13h3a8 8 0 0 1-4.3 5.8z"/></svg>
-          <span><small>No download</small><b>Open on the web</b></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Shirts -->
-    <section id="tees" class="wrap" style="padding-top:10px">
-      <span class="kicker">iYiYi Shop</span>
-      <h2 class="sec">Wear the brand.</h2>
-      <div class="tees"><a class="glass lift tee" href="/shop/#0"><span class="tim"><img src="/shop/img/96c9389fa6904a6cba998af22614ffaf.jpg" alt="Inu Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/96c9389fa6904a6cba998af22614ffaf-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Inu Inu Shirt</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#1"><span class="tim"><img src="/shop/img/6089f812fcb740a9b6e53cf873d106b9.jpg" alt="Streetwear Pepe Shirt V2" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/6089f812fcb740a9b6e53cf873d106b9-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Streetwear Pepe Shirt V2</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#3"><span class="tim"><img src="/shop/img/790c2a583b5e4276a6b470709387a42f.jpg" alt="Hyperliquid HYPE Shirt V4" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/790c2a583b5e4276a6b470709387a42f-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Hyperliquid HYPE Shirt V4</b><span>$65 · Free shipping</span></a><a class="glass lift tee" href="/shop/#6"><span class="tim"><img src="/shop/img/2875e52bf8ae4f21920f149e5d240b06.jpg" alt="Shiba Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/2875e52bf8ae4f21920f149e5d240b06-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Shiba Inu Shirt</b><span>$65 · Free shipping</span></a></div>
-      <div class="cta" style="margin-top:18px"><a class="glass btn" href="/shop/">Shop all shirts</a></div>
-    </section>
-
-    <!-- What's new in 1.5.0 -->
-    <section id="new" class="wrap" style="padding-top:10px">
-      <span class="kicker">New in iYiYi 1.5.0</span>
-      <h2 class="sec">Make the beat. Shoot the video.</h2>
-      <p class="sub">A drum machine and sampler, sounds for your videos, a new video editor and live green screen. Your whole creative studio, right inside iYiYi.</p>
-      <div class="feats feats3">
-        <div class="glass lift feat"><div class="ico">🥁</div><h3>Studio: beats in your pocket</h3><p>A drum machine &amp; sampler with 16 pads and 8 kits: Trap, Boom Bap, House, Lo-fi, ATL 808, Church Keys, Piano Bells and Jersey Club. Program a step sequencer or let Auto beats start one for you.</p></div>
-        <div class="glass lift feat"><div class="ico">✂️</div><h3>Sample anything</h3><p>Import a song or a voice memo and iYiYi auto-chops it onto your pads. Or hit Jersey Club flip and get an instant beat.</p></div>
-        <div class="glass lift feat"><div class="ico">🎵</div><h3>Sounds for your videos</h3><p>Export your beats as sounds, private or public and copyright-checked. Add a sound while you shoot, browse trending sounds and find them by tags.</p></div>
-        <div class="glass lift feat"><div class="ico">🎬</div><h3>A TikTok-style editor</h3><p>Trim, crop and add captions with fonts, colors and styles. A new post screen with descriptions and #hashtags, and hold the shutter to record.</p></div>
-        <div class="glass lift feat"><div class="ico">🟩</div><h3>Live green screen on iPhone</h3><p>Put yourself on a beach, in Vegas, in space or on any photo of your own, live while you film.</p></div>
-        <div class="glass lift feat"><div class="ico">🗺️</div><h3>Music &amp; the map</h3><p>Upload your songs, build playlists on your profile and send songs to friends. The map now shows each person's best post.</p></div>
-      </div>
-      <div class="cta" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-        <a class="btn btn-launch" href="https://app.iyiyi.xyz/music">▶ Listen now</a>
-        <a class="glass btn" href="https://app.iyiyi.xyz/lab">🥁 Open The Lab</a>
-        <a class="glass btn" href="https://app.iyiyi.xyz/music">⬆ Upload your music</a>
-        <span class="sub" style="margin:0;font-size:14px">No account needed: play sounds and make a beat right in your browser.</span>
-      </div>
-    </section>
-
-    <!-- Two worlds -->
-    <section class="wrap worlds" id="social-media-growth" style="padding-top:10px">
-      <a class="glass lift world arc" href="#arcade">
-        <div class="copy">
-          <span class="kicker">For players</span>
-          <h2>Real-life Laser Tag.<br />On your street.</h2>
-          <p>Point your camera, tag real people, plant the bomb. A 100-player Battle Royale on the actual map. Chess and party games with whoever is nearby.</p>
-          <ul>
-            <li>Laser Tag, Search &amp; Destroy and Battle Royale on real GPS</li>
-            <li>Live target tracking, aim assist and tap-to-shoot</li>
-            <li>11 guns, rockets, sticky bombs, mines and UAV scans</li>
-          </ul>
-          <div class="cta"><span class="btn btn-arcade">Explore the Arcade</span></div>
+    <div class="shell">
+      <div class="hero-sheet">
+        <div class="hero-top">
+          <div class="spec">
+            <b>Social radius</b>
+            <span>150 feet</span>
+            <span>Instagram · TikTok</span>
+            <span>YouTube · Snapchat · X</span>
+          </div>
+          <div class="spec right">
+            <b>Arcade</b>
+            <span>Laser Tag</span>
+            <span>Battle Royale</span>
+            <span>Chess · Mafia</span>
+            <span>Studio 1.5.0</span>
+          </div>
         </div>
-        <div class="shot"><img src="/img/shot-laser.webp" alt="Real-world Laser Tag game played through phone camera in iYiYi app" width="300" height="650" loading="eager" /></div>
-      </a>
-      <a class="glass lift world biz" href="#small-business">
-        <div class="copy">
-          <span class="kicker">For businesses &amp; creators</span>
-          <h2>Grow your social media followers from foot traffic.</h2>
-          <p>Your next followers are already in the room. Show up for the people around you and get followed on Instagram, TikTok, YouTube and Snapchat in one tap.</p>
-          <ul>
-            <li>One profile with all your social links, menu and booking page</li>
-            <li>"Follow ×N" on every person: every platform in a few taps</li>
-            <li>Events, tagged photos and live analytics on who is viewing you</li>
-          </ul>
-          <div class="cta"><span class="btn btn-launch">See how it works</span></div>
+        <div class="hero-art">
+          <img src="/vayner/screens.jpg" alt="iYiYi app screens: get discovered, follow on every platform, see who's around, real-life laser tag" width="2700" height="975" fetchpriority="high" />
         </div>
-        <div class="shot"><img src="/img/shot-business.webp" alt="Small business owner growing social media followers with iYiYi app" width="300" height="650" loading="eager" /></div>
-      </a>
-    </section>
-
-    <!-- Arcade -->
-    <section id="arcade" class="wrap">
-      <div class="head">
-        <div>
-          <span class="kicker" style="color:var(--cyan)">Real-World Games</span>
-          <h2 class="sec">Games you play with the world around you.</h2>
-          <p class="sub">Real-world games use your phone camera and GPS. Challenge people nearby or go online against anyone. The best real-world gaming app available on iOS.</p>
+        <h1>Grow your <em>social media</em> from the people around you.</h1>
+        <div class="hero-foot">
+          <p class="lead">The social media growth app for small businesses and creators. Get followers on Instagram, TikTok, YouTube and Snapchat from everyone within 150 feet. Plus real-world Laser Tag and Battle Royale games you play with your phone camera.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6445996160" aria-label="Download iYiYi on the App Store">
+              <svg viewBox="0 0 24 24"><path d="M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.9c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8 2.1-1.2 2.9-2.4c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.7-1-2.7-4.1zM14.1 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
+              <span><small>Download on the</small><b>App Store</b></span>
+            </a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.iyiyi.app" aria-label="Get iYiYi on Google Play">
+              <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.4-9.7-9.4-9.7zm10.6 10.9 2.9-3-3.6-2.1-9-5.1 9.7 10.2zm3.9-2 3-1.7c.9-.5.9-1.4 0-1.9l-3-1.8-3.2 3.3 3.2 2.1zm-9.6 10.5 9-5.1 3.6-2.1-2.9-3-9.7 10.2z"/></svg>
+              <span><small>Get it on</small><b>Google Play</b></span>
+            </a>
+            <a class="store alt" href="https://app.iyiyi.xyz" aria-label="Open iYiYi on the web">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15.6 15.6 0 0 0-1.3-5.8A8 8 0 0 1 18.9 11zM12 4c1 1.2 2 3.6 2.4 7H9.6C10 7.6 11 5.2 12 4zM5.1 11a8 8 0 0 1 4.3-5.8A15.6 15.6 0 0 0 8.1 11h-3zm0 2h3a15.6 15.6 0 0 0 1.3 5.8A8 8 0 0 1 5.1 13zM12 20c-1-1.2-2-3.6-2.4-7h4.8c-.4 3.4-1.4 5.8-2.4 7zm2.6-1.2A15.6 15.6 0 0 0 15.9 13h3a8 8 0 0 1-4.3 5.8z"/></svg>
+              <span><small>No download</small><b>Open on the web</b></span>
+            </a>
+          </div>
         </div>
-        <a class="btn btn-arcade" href="https://apps.apple.com/app/id6445996160">Get the app</a>
       </div>
-      <div class="games">
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-laser-tag.webp" alt="Real-world Laser Tag game on iPhone" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · GPS + camera</span>
-          <div class="glass meta"><b>Laser Tag</b><span>Aim with your camera, tag real players with aim assist, plant and defuse the bomb in Search &amp; Destroy.</span></div>
-        </a>
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-battle-royale.webp" alt="Battle Royale game with 100 players on GPS map" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · up to 100 players</span>
-          <div class="glass meta"><b>Battle Royale</b><span>Any area from ¼ to 10 miles. Start with fists, loot weapons and supply drops, be the last one standing.</span></div>
-        </a>
-        <a class="glass lift game" href="https://app.iyiyi.xyz">
-          <img src="/img/cover-chess.webp" alt="Play chess with people nearby" loading="lazy" width="640" height="640" />
-          <span class="glass where">Web + phone</span>
-          <div class="glass meta"><b>Chess</b><span>Online rating and clocks, random matchmaking or invite a friend, with chat and video calls.</span></div>
-        </a>
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-beside-them.webp" alt="Beside Them party game" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · party</span>
-          <div class="glass meta"><b>Beside Them</b><span>Do tasks at real stations, indoors or out, and find the imposter before they find you.</span></div>
-        </a>
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-mafia.webp" alt="Mafia social deduction party game" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · party</span>
-          <div class="glass meta"><b>Mafia</b><span>The town sleeps while the Mafia strikes. Find them before they outnumber you.</span></div>
-        </a>
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-heads-up.webp" alt="Heads Up 7 Up classic party game" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · party</span>
-          <div class="glass meta"><b>Heads Up 7 Up</b><span>The classic party game, now on your phones. Guess who tapped your thumb.</span></div>
-        </a>
-        <a class="glass lift game" href="https://apps.apple.com/app/id6445996160">
-          <img src="/img/cover-spider.webp" alt="Spider Spider 123 real-world party game" loading="lazy" width="640" height="640" />
-          <span class="glass where">Phone · party</span>
-          <div class="glass meta"><b>Spider Spider 123</b><span>Real-world tag: the spider has to stay close for 3 seconds to catch you.</span></div>
-        </a>
-        <a class="glass lift game" href="https://app.iyiyi.xyz">
-          <img src="/img/cover-word.webp" alt="What's The Word game" loading="lazy" width="640" height="640" />
-          <span class="glass where">Web + phone</span>
-          <div class="glass meta"><b>What's The Word</b><span>A new daily word for everyone, plus a timed run. Share your grid.</span></div>
-        </a>
-      </div>
-    </section>
 
-    <!-- Armory -->
-    <section id="armory" class="wrap" style="padding-top:10px">
-      <span class="kicker" style="color:var(--cyan)">The Armory</span>
-      <h2 class="sec">Eleven guns. Pick your loadout.</h2>
-      <p class="sub">Everyone starts with the pistol and the Uzi. Every other gun is a trade-off, not just stronger: pick the one that fits how you play, inspect it in 3D, and see it in your hands in the camera view.</p>
-      <div class="glass armory">
-        <div class="rail">
+      <!-- Marquee -->
+      <div class="tape" aria-hidden="true">
+        <div class="tape-track">
+          <span>150 ft social radius <i>✦</i></span><span>Follow everywhere in one tap <i>✦</i></span><span>100-player Battle Royale <i>✦</i></span><span>Real-life Laser Tag <i>✦</i></span><span>8 real-world games <i>✦</i></span><span>Beats, sounds &amp; a video editor <i>✦</i></span><span>11 languages <i>✦</i></span>
+          <span>150 ft social radius <i>✦</i></span><span>Follow everywhere in one tap <i>✦</i></span><span>100-player Battle Royale <i>✦</i></span><span>Real-life Laser Tag <i>✦</i></span><span>8 real-world games <i>✦</i></span><span>Beats, sounds &amp; a video editor <i>✦</i></span><span>11 languages <i>✦</i></span>
+        </div>
+      </div>
+
+      <!-- What it does -->
+      <section id="social-media-growth">
+        <div class="sec-head rv">
+          <span class="mono">What iYiYi does</span>
+          <div>
+            <h2>One app between you and everyone within 150 feet.</h2>
+          </div>
+        </div>
+        <div class="rows">
+          <div class="row rv">
+            <span class="idx">01</span>
+            <h3>Get discovered nearby</h3>
+            <p>People and businesses within 150 ft see you on the live map and in the Nearby feed — at a party, an event or a business meeting.</p>
+            <img class="thumb" src="/img/shot-discover.webp" alt="Get discovered by everyone within 150 feet" loading="lazy" width="86" height="86" />
+          </div>
+          <div class="row rv">
+            <span class="idx">02</span>
+            <h3>Follow everywhere in one tap</h3>
+            <p>One button follows you on Instagram, TikTok, YouTube, Snapchat and X at once. No QR codes, no "follow us" signs.</p>
+            <img class="thumb" src="/img/shot-follow.webp" alt="Follow on every platform in one tap" loading="lazy" width="86" height="86" />
+          </div>
+          <div class="row rv">
+            <span class="idx">03</span>
+            <h3>Play games with the room</h3>
+            <p>Laser Tag through your camera, Battle Royale on real GPS, chess and party games with whoever is around you.</p>
+            <img class="thumb" src="/img/shot-laser.webp" alt="Real-world laser tag" loading="lazy" width="86" height="86" />
+          </div>
+          <div class="row rv">
+            <span class="idx">04</span>
+            <h3>Create right inside the app</h3>
+            <p>A drum machine, sampler and sounds, a TikTok-style editor and live green screen. Your whole creative studio in your pocket.</p>
+            <img class="thumb" src="/img/shot-arcade.webp" alt="iYiYi studio and arcade" loading="lazy" width="86" height="86" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Laser tag panel (ink) -->
+      <section>
+        <div class="panel ink rv">
+          <div class="copy">
+            <span class="mono">For players</span>
+            <h2>Real-life Laser Tag. On your street.</h2>
+            <p>Point your camera, tag real people, plant the bomb. A 100-player Battle Royale on the actual map. Chess and party games with whoever is nearby.</p>
+            <ul>
+              <li>Laser Tag, Search &amp; Destroy and Battle Royale on real GPS</li>
+              <li>Live target tracking, aim assist and tap-to-shoot</li>
+              <li>11 guns, rockets, sticky bombs, mines and UAV scans</li>
+            </ul>
+            <div class="cta"><a class="btn btn-grad" href="#arcade">Explore the Arcade</a><a class="btn btn-ink" href="https://apps.apple.com/app/id6445996160">Get the app</a></div>
+          </div>
+          <div class="art"><img src="/img/shot-laser.webp" alt="Real-world Laser Tag game played through phone camera in iYiYi app" width="300" height="650" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <!-- Arcade -->
+      <section id="arcade">
+        <div class="sec-head rv">
+          <span class="mono">Real-world games</span>
+          <div>
+            <h2>Games you play with the world around you.</h2>
+            <p class="sub">Real-world games use your phone camera and GPS. Challenge people nearby or go online against anyone. The best real-world gaming app available on iOS.</p>
+            <div class="tail"><a class="btn btn-ink" href="https://apps.apple.com/app/id6445996160">Get the app</a><span class="mono">Swipe →</span></div>
+          </div>
+        </div>
+        <div class="rail-wrap rv">
+          <div class="rail">
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-laser-tag.webp" alt="Real-world Laser Tag game on iPhone" loading="lazy" width="640" height="640" /><span class="tag">GPS + camera</span></span>
+              <b>Laser Tag</b><span>Aim with your camera, tag real players, plant and defuse the bomb in Search &amp; Destroy.</span>
+            </a>
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-battle-royale.webp" alt="Battle Royale game with 100 players on GPS map" loading="lazy" width="640" height="640" /><span class="tag">Up to 100 players</span></span>
+              <b>Battle Royale</b><span>Any area from ¼ to 10 miles. Loot weapons and supply drops, be the last one standing.</span>
+            </a>
+            <a class="gcard" href="https://app.iyiyi.xyz">
+              <span class="img"><img src="/img/cover-chess.webp" alt="Play chess with people nearby" loading="lazy" width="640" height="640" /><span class="tag">Web + phone</span></span>
+              <b>Chess</b><span>Online rating and clocks, random matchmaking or invite a friend, with chat and video calls.</span>
+            </a>
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-beside-them.webp" alt="Beside Them party game" loading="lazy" width="640" height="640" /><span class="tag">Party</span></span>
+              <b>Beside Them</b><span>Do tasks at real stations and find the imposter before they find you.</span>
+            </a>
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-mafia.webp" alt="Mafia social deduction party game" loading="lazy" width="640" height="640" /><span class="tag">Party</span></span>
+              <b>Mafia</b><span>The town sleeps while the Mafia strikes. Find them before they outnumber you.</span>
+            </a>
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-heads-up.webp" alt="Heads Up 7 Up classic party game" loading="lazy" width="640" height="640" /><span class="tag">Party</span></span>
+              <b>Heads Up 7 Up</b><span>The classic party game, now on your phones. Guess who tapped your thumb.</span>
+            </a>
+            <a class="gcard" href="https://apps.apple.com/app/id6445996160">
+              <span class="img"><img src="/img/cover-spider.webp" alt="Spider Spider 123 real-world party game" loading="lazy" width="640" height="640" /><span class="tag">Party</span></span>
+              <b>Spider Spider 123</b><span>Real-world tag: the spider has to stay close for 3 seconds to catch you.</span>
+            </a>
+            <a class="gcard" href="https://app.iyiyi.xyz">
+              <span class="img"><img src="/img/cover-word.webp" alt="What's The Word game" loading="lazy" width="640" height="640" /><span class="tag">Web + phone</span></span>
+              <b>What's The Word</b><span>A new daily word for everyone, plus a timed run. Share your grid.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Armory -->
+      <section id="armory">
+        <div class="sec-head rv">
+          <span class="mono">The armory</span>
+          <div>
+            <h2>Eleven guns. Pick your loadout.</h2>
+            <p class="sub">Everyone starts with the pistol and the Uzi. Every other gun is a trade-off, not just stronger: pick the one that fits how you play, inspect it in 3D, and see it in your hands in the camera view.</p>
+          </div>
+        </div>
+        <div class="guns rv">
           <div class="gun free"><em>Free</em><img src="/img/gun-pistol.webp" alt="Pistol" loading="lazy" /><b>Pistol</b><span>Reliable sidearm</span></div>
           <div class="gun free"><em>Free</em><img src="/img/gun-uzi.webp" alt="Uzi" loading="lazy" /><b>Uzi</b><span>Fast automatic</span></div>
           <div class="gun"><em>Shop</em><img src="/img/gun-burst.webp" alt="Burst Rifle" loading="lazy" /><b>Burst Rifle</b><span>3 beams per tap</span></div>
@@ -642,143 +669,217 @@
           <div class="gun"><em>Shop</em><img src="/img/gun-railgun.webp" alt="Ion Railgun" loading="lazy" /><b>Ion Railgun</b><span>Heavy charged beams</span></div>
           <div class="gun"><em>Shop</em><img src="/img/gun-rocket.webp" alt="Rocket Launcher" loading="lazy" /><b>Rocket Launcher</b><span>Explodes on walls and cover</span></div>
         </div>
-        <div class="foot"><span>Plus grenades you throw with a real swing of your phone, land mines and sticky bombs you can see on the ground through the camera, and UAV scans that reveal everyone nearby.</span><span style="color:var(--faint)">Swipe to see more →</span></div>
-      </div>
-    </section>
+        <p class="guns-note rv">Plus grenades you throw with a real swing of your phone, land mines and sticky bombs you can see on the ground through the camera, and UAV scans that reveal everyone nearby.</p>
+      </section>
 
-    <!-- Businesses & creators -->
-    <section id="small-business" class="wrap">
-      <span class="kicker">Small Business Social Media Growth</span>
-      <h2 class="sec">Turn foot traffic into followers.</h2>
-      <p class="sub">Every person walking past your shop, your table or your set is a potential follower on Instagram, TikTok, YouTube and Snapchat. iYiYi makes it one tap, on every platform at once. The best social media growth tool for small businesses and local creators.</p>
-      <div class="bizgrid">
-        <div class="shots2">
-          <img src="/img/shot-follow.webp" alt="Follow on Instagram TikTok YouTube Snapchat in one tap with iYiYi" loading="lazy" width="360" height="780" />
-          <img src="/img/shot-map.webp" alt="Live map showing nearby businesses and people for social media growth" loading="lazy" width="360" height="780" />
+      <!-- Studio / 1.5.0 -->
+      <section id="new">
+        <div class="sec-head rv">
+          <span class="mono">New in iYiYi 1.5.0</span>
+          <div>
+            <h2>Make the beat. Shoot the video.</h2>
+            <p class="sub">A drum machine and sampler, sounds for your videos, a new video editor and live green screen. Your whole creative studio, right inside iYiYi.</p>
+            <div class="tail">
+              <a class="btn btn-ink" href="https://app.iyiyi.xyz/music">▶ Listen now</a>
+              <a class="btn btn-line" href="https://app.iyiyi.xyz/lab">Open The Lab</a>
+              <a class="btn btn-line" href="https://app.iyiyi.xyz/music">Upload your music</a>
+              <span class="mono" style="letter-spacing:.6px;text-transform:none">No account needed — play sounds in your browser.</span>
+            </div>
+          </div>
         </div>
-        <div class="feats">
-          <div class="glass lift feat"><div class="ico">🏪</div><h3>Local Business Marketing</h3><p>Appear on the map and in Nearby for everyone within 150 ft. Menu, booking page and all your social links in one profile. The easiest way to grow your small business on social media.</p></div>
-          <div class="glass lift feat"><div class="ico">🎥</div><h3>Creator Follower Growth</h3><p>Meetups and shoots become followers on TikTok, Instagram, YouTube and Snapchat from one button. Grow your audience from real-world interactions.</p></div>
-          <div class="glass lift feat"><div class="ico">🎟️</div><h3>Events That Fill Up</h3><p>Create an event, invite people nearby, and let them add it to their calendar in one tap. Drive attendance and grow your following simultaneously.</p></div>
-          <div class="glass lift feat"><div class="ico">📸</div><h3>Get Tagged by Customers</h3><p>Customers snap a photo with the iYiYi camera and tag your business. It lands on their profile and the feed, growing your visibility organically.</p></div>
-          <div class="glass lift feat"><div class="ico">📈</div><h3>Social Media Analytics</h3><p>Viewers, follows and activity recaps show what is working. Track your social media growth and optimize your local marketing strategy.</p></div>
-          <div class="glass lift feat"><div class="ico">🌎</div><h3>Expand Your Reach</h3><p>Start local at 150 feet, then expand to your city, state or the whole country. Scale your social media presence as your business grows.</p></div>
+        <div class="grid3">
+          <div class="cell rv"><span class="idx">01</span><h3>Studio: beats in your pocket</h3><p>A drum machine &amp; sampler with 16 pads and 8 kits: Trap, Boom Bap, House, Lo-fi, ATL 808, Church Keys, Piano Bells and Jersey Club. Program a step sequencer or let Auto beats start one for you.</p></div>
+          <div class="cell rv"><span class="idx">02</span><h3>Sample anything</h3><p>Import a song or a voice memo and iYiYi auto-chops it onto your pads. Or hit Jersey Club flip and get an instant beat.</p></div>
+          <div class="cell rv"><span class="idx">03</span><h3>Sounds for your videos</h3><p>Export your beats as sounds, private or public and copyright-checked. Add a sound while you shoot, browse trending sounds and find them by tags.</p></div>
+          <div class="cell rv"><span class="idx">04</span><h3>A TikTok-style editor</h3><p>Trim, crop and add captions with fonts, colors and styles. A new post screen with descriptions and #hashtags, and hold the shutter to record.</p></div>
+          <div class="cell rv"><span class="idx">05</span><h3>Live green screen on iPhone</h3><p>Put yourself on a beach, in Vegas, in space or on any photo of your own, live while you film.</p></div>
+          <div class="cell rv"><span class="idx">06</span><h3>Music &amp; the map</h3><p>Upload your songs, build playlists on your profile and send songs to friends. The map now shows each person's best post.</p></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SEO Content Blocks — AI search and Google love this -->
-    <section class="wrap seo-content">
-      <article class="glass lift">
-        <h3>Why iYiYi Is the Best Social Media Growth App for Small Businesses</h3>
-        <p>Growing a social media following is one of the biggest challenges for small businesses. Traditional social media marketing requires constant content creation, paid ads and algorithmic luck. iYiYi takes a completely different approach: instead of competing for attention online, you connect with the real people who are already near your business.</p>
-        <p>When someone walks past your shop, sits at your restaurant or attends your event, iYiYi shows them your profile automatically. They can follow you on Instagram, TikTok, YouTube, Snapchat and X with a single tap. No QR codes, no "follow us" signs, no hoping they remember your handle. One button, every platform, instantly. That is why iYiYi is the most effective social media growth tool for local businesses and creators in 2026.</p>
-      </article>
-      <article class="glass lift">
-        <h3>How to Grow Your Social Media Following Without Paid Ads</h3>
-        <p>Most social media growth strategies require spending money on ads or hiring a social media manager. iYiYi lets small businesses and creators grow organically by converting real-world foot traffic into followers. Set up your iYiYi profile with your social links, business info and booking page. Everyone within 150 feet sees you on the map and in the Nearby feed. When they tap "Follow Everywhere," they follow you on every connected platform at once.</p>
-        <p>This approach works especially well for restaurants, cafes, retail stores, salons, fitness studios, content creators, musicians, artists and anyone whose customers or audience are physically nearby. Instead of spending thousands on Instagram ads, you grow your following from the people who are already your customers.</p>
-      </article>
-      <article class="glass lift">
-        <h3>Real-World Gaming Meets Social Media: A New Way to Connect</h3>
-        <p>iYiYi is not just a social media growth tool. It is also an arcade of real-world games that bring people together. Play Laser Tag using your phone camera to aim and tag real players around you. Join a 100-player Battle Royale on a shrinking GPS zone across the real map. Challenge someone nearby to chess, or play party games at a gathering.</p>
-        <p>The gaming and social features work together: you discover people through games, then follow them on social media. For businesses, hosting game events draws foot traffic and converts players into followers. It is the only app that combines real-world gaming with social media growth in one platform.</p>
-      </article>
-    </section>
+      <!-- Business panel -->
+      <section id="small-business">
+        <div class="panel rv">
+          <div class="copy">
+            <span class="mono">For businesses &amp; creators</span>
+            <h2>Turn foot traffic into followers.</h2>
+            <p>Your next followers are already in the room. Show up for the people around you and get followed on Instagram, TikTok, YouTube and Snapchat in one tap.</p>
+            <ul>
+              <li>One profile with all your social links, menu and booking page</li>
+              <li>"Follow ×N" on every person: every platform in a few taps</li>
+              <li>Events, tagged photos and live analytics on who is viewing you</li>
+            </ul>
+            <div class="cta"><a class="btn btn-ink" href="https://apps.apple.com/app/id6445996160">Start free</a><a class="btn btn-line" href="#how">See how it works</a></div>
+          </div>
+          <div class="art"><img src="/img/shot-business.webp" alt="Small business owner growing social media followers with iYiYi app" width="300" height="650" loading="lazy" /></div>
+        </div>
+        <div class="grid3" style="margin-top:44px">
+          <div class="cell rv"><span class="idx">01</span><h3>Local Business Marketing</h3><p>Appear on the map and in Nearby for everyone within 150 ft. Menu, booking page and all your social links in one profile. The easiest way to grow your small business on social media.</p></div>
+          <div class="cell rv"><span class="idx">02</span><h3>Creator Follower Growth</h3><p>Meetups and shoots become followers on TikTok, Instagram, YouTube and Snapchat from one button. Grow your audience from real-world interactions.</p></div>
+          <div class="cell rv"><span class="idx">03</span><h3>Events That Fill Up</h3><p>Create an event, invite people nearby, and let them add it to their calendar in one tap. Drive attendance and grow your following simultaneously.</p></div>
+          <div class="cell rv"><span class="idx">04</span><h3>Get Tagged by Customers</h3><p>Customers snap a photo with the iYiYi camera and tag your business. It lands on their profile and the feed, growing your visibility organically.</p></div>
+          <div class="cell rv"><span class="idx">05</span><h3>Social Media Analytics</h3><p>Viewers, follows and activity recaps show what is working. Track your social media growth and optimize your local marketing strategy.</p></div>
+          <div class="cell rv"><span class="idx">06</span><h3>Expand Your Reach</h3><p>Start local at 150 feet, then expand to your city, state or the whole country. Scale your social media presence as your business grows.</p></div>
+        </div>
+      </section>
 
-    <!-- How it works -->
-    <section id="how" class="wrap" style="padding-top:10px">
-      <span class="kicker">How It Works</span>
-      <h2 class="sec">Start growing your social media in 3 steps.</h2>
-      <div class="steps">
-        <div class="glass lift step"><div class="num">1</div><h3>Create Your Profile</h3><p>Add a photo and connect your Instagram, TikTok, Snapchat, YouTube, X and website. For businesses, add your menu, hours and booking link.</p></div>
-        <div class="glass lift step"><div class="num">2</div><h3>Get Discovered Nearby</h3><p>People and businesses within 150 ft see you on the map and in the Nearby feed. Zoom out to reach your city, state or the whole country.</p></div>
-        <div class="glass lift step"><div class="num">3</div><h3>Grow Your Following</h3><p>When someone taps "Follow Everywhere," they follow you on all your platforms in one tap. Then challenge them to a game.</p></div>
-      </div>
-      <div class="strip">
-        <img src="/img/shot-discover.webp" alt="Get discovered by everyone within 150 feet for social media growth" loading="lazy" width="240" height="520" />
-        <img src="/img/shot-follow.webp" alt="Follow on Instagram TikTok YouTube Snapchat in one tap" loading="lazy" width="240" height="520" />
-        <img src="/img/shot-business.webp" alt="Small business social media growth tool" loading="lazy" width="240" height="520" />
-        <img src="/img/shot-map.webp" alt="Live map showing nearby people and businesses" loading="lazy" width="240" height="520" />
-        <img src="/img/shot-laser.webp" alt="Real-world Laser Tag game on iPhone" loading="lazy" width="240" height="520" />
-        <img src="/img/shot-arcade.webp" alt="iYiYi Arcade of real-world games" loading="lazy" width="240" height="520" />
-      </div>
-    </section>
+      <!-- How it works -->
+      <section id="how">
+        <div class="sec-head rv">
+          <span class="mono">How it works</span>
+          <div><h2>Start growing your social media in 3 steps.</h2></div>
+        </div>
+        <div class="steps">
+          <div class="step rv"><div class="big">1</div><h3>Create Your Profile</h3><p>Add a photo and connect your Instagram, TikTok, Snapchat, YouTube, X and website. For businesses, add your menu, hours and booking link.</p></div>
+          <div class="step rv"><div class="big">2</div><h3>Get Discovered Nearby</h3><p>People and businesses within 150 ft see you on the map and in the Nearby feed. Zoom out to reach your city, state or the whole country.</p></div>
+          <div class="step rv"><div class="big">3</div><h3>Grow Your Following</h3><p>When someone taps "Follow Everywhere," they follow you on all your platforms in one tap. Then challenge them to a game.</p></div>
+        </div>
+        <div class="strip rv">
+          <img src="/img/shot-discover.webp" alt="Get discovered by everyone within 150 feet for social media growth" loading="lazy" width="216" height="468" />
+          <img src="/img/shot-follow.webp" alt="Follow on Instagram TikTok YouTube Snapchat in one tap" loading="lazy" width="216" height="468" />
+          <img src="/img/shot-business.webp" alt="Small business social media growth tool" loading="lazy" width="216" height="468" />
+          <img src="/img/shot-map.webp" alt="Live map showing nearby people and businesses" loading="lazy" width="216" height="468" />
+          <img src="/img/shot-laser.webp" alt="Real-world Laser Tag game on iPhone" loading="lazy" width="216" height="468" />
+          <img src="/img/shot-arcade.webp" alt="iYiYi Arcade of real-world games" loading="lazy" width="216" height="468" />
+        </div>
+      </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="wrap">
-      <span class="kicker">Frequently Asked Questions</span>
-      <h2 class="sec">Everything you need to know about iYiYi.</h2>
-      <div class="faq-list">
-        <details class="glass lift faq-item">
-          <summary>How does iYiYi help me grow my social media followers?</summary>
-          <p>iYiYi shows your profile to everyone within 150 feet of you. When someone taps the "Follow Everywhere" button on your profile, they instantly follow you on Instagram, TikTok, YouTube, Snapchat and X. For small businesses, your menu, booking page and all social links appear in one profile that nearby customers see automatically. It is the fastest way to convert foot traffic into social media followers without paid ads.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>Is iYiYi free to use?</summary>
-          <p>Yes. iYiYi is completely free to download and use. You can play Laser Tag and Battle Royale, discover people nearby, and get followed on all platforms at no cost. Optional in-app purchases include additional weapons for the Armory and extended discovery ranges for businesses that want to reach beyond 150 feet.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>What social media platforms does iYiYi support?</summary>
-          <p>iYiYi supports one-tap following on Instagram, TikTok, YouTube, Snapchat and X (formerly Twitter). When someone taps "Follow Everywhere" on your profile, they follow you on all connected platforms simultaneously. You can also add your website, booking page and menu to your profile.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>How can small businesses use iYiYi for marketing?</summary>
-          <p>Small businesses appear on iYiYi's live map and in the Nearby feed for everyone within 150 feet. You get a combined profile with your menu, booking page, website and all social links. Customers follow you on every platform in one tap. You can also create events to drive foot traffic, get tagged in customer photos for organic visibility, and track analytics to see who is viewing your profile. It is the most effective local social media marketing tool available.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>What real-world games can I play on iYiYi?</summary>
-          <p>iYiYi features six real-world games: Laser Tag (aim with your phone camera to tag real players nearby), Battle Royale (up to 100 players on a shrinking GPS zone across the real map), Chess (with matchmaking and video calls), Beside Them (find the imposter among friends), Spider Spider 123 (a party game for groups), and What's The Word (a fast word game). All games use your phone camera and GPS for real-world gameplay.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>How is iYiYi different from other social media growth tools?</summary>
-          <p>Most social media growth tools focus on online strategies like hashtags, posting schedules and paid ads. iYiYi is the only app that grows your following from real-world interactions. It converts people who are physically near you into followers across every major platform with one tap. Plus it includes real-world games that bring people together and create natural opportunities to connect and follow each other.</p>
-        </details>
-        <details class="glass lift faq-item">
-          <summary>Is iYiYi available on Android?</summary>
-          <p>Yes. iYiYi is available on Android through <a href="https://play.google.com/store/apps/details?id=com.iyiyi.app">Google Play</a>, on iPhone through the <a href="https://apps.apple.com/app/id6445996160">App Store</a>, and on the web at app.iyiyi.xyz. The web version works on any device with a browser. You can also <a href="/apk">download the Android APK</a> directly to install it without Google Play.</p>
-        </details>
-      </div>
-    </section>
+      <!-- Shop -->
+      <section id="tees">
+        <div class="sec-head rv">
+          <span class="mono">iYiYi shop</span>
+          <div>
+            <h2>Wear the brand.</h2>
+            <div class="tail"><a class="btn btn-line" href="/shop/">Shop all shirts</a></div>
+          </div>
+        </div>
+        <div class="tees">
+          <a class="tee rv" href="/shop/#0"><span class="tim"><img src="/shop/img/96c9389fa6904a6cba998af22614ffaf.jpg" alt="Inu Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/96c9389fa6904a6cba998af22614ffaf-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Inu Inu Shirt</b><span>$65 · Free shipping</span></a>
+          <a class="tee rv" href="/shop/#1"><span class="tim"><img src="/shop/img/6089f812fcb740a9b6e53cf873d106b9.jpg" alt="Streetwear Pepe Shirt V2" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/6089f812fcb740a9b6e53cf873d106b9-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Streetwear Pepe Shirt V2</b><span>$65 · Free shipping</span></a>
+          <a class="tee rv" href="/shop/#3"><span class="tim"><img src="/shop/img/790c2a583b5e4276a6b470709387a42f.jpg" alt="Hyperliquid HYPE Shirt V4" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/790c2a583b5e4276a6b470709387a42f-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Hyperliquid HYPE Shirt V4</b><span>$65 · Free shipping</span></a>
+          <a class="tee rv" href="/shop/#6"><span class="tim"><img src="/shop/img/2875e52bf8ae4f21920f149e5d240b06.jpg" alt="Shiba Inu Shirt" loading="lazy" width="300" height="300"><img class="tb" src="/shop/img/2875e52bf8ae4f21920f149e5d240b06-back.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Shiba Inu Shirt</b><span>$65 · Free shipping</span></a>
+        </div>
+      </section>
 
-    <!-- Final CTA -->
-    <section class="wrap" style="padding-top:10px">
-      <div class="glass final">
-        <img class="icon" src="/img/icon.webp" alt="iYiYi app icon" width="84" height="84" />
-        <span class="kicker">Start Growing Today</span>
-        <h2 class="sec">Your next followers are already nearby.</h2>
-        <p class="sub" style="margin:0 auto">Download iYiYi and start growing your social media following from the people around you. Free for small businesses, creators and everyone else.</p>
+      <!-- SEO articles -->
+      <section class="seo-content">
+        <div class="articles">
+          <article class="rv">
+            <h3>Why iYiYi Is the Best Social Media Growth App for Small Businesses</h3>
+            <p>Growing a social media following is one of the biggest challenges for small businesses. Traditional social media marketing requires constant content creation, paid ads and algorithmic luck. iYiYi takes a completely different approach: instead of competing for attention online, you connect with the real people who are already near your business.</p>
+            <p>When someone walks past your shop, sits at your restaurant or attends your event, iYiYi shows them your profile automatically. They can follow you on Instagram, TikTok, YouTube, Snapchat and X with a single tap. No QR codes, no "follow us" signs, no hoping they remember your handle. One button, every platform, instantly. That is why iYiYi is the most effective social media growth tool for local businesses and creators in 2026.</p>
+          </article>
+          <article class="rv">
+            <h3>How to Grow Your Social Media Following Without Paid Ads</h3>
+            <p>Most social media growth strategies require spending money on ads or hiring a social media manager. iYiYi lets small businesses and creators grow organically by converting real-world foot traffic into followers. Set up your iYiYi profile with your social links, business info and booking page. Everyone within 150 feet sees you on the map and in the Nearby feed. When they tap "Follow Everywhere," they follow you on every connected platform at once.</p>
+            <p>This approach works especially well for restaurants, cafes, retail stores, salons, fitness studios, content creators, musicians, artists and anyone whose customers or audience are physically nearby. Instead of spending thousands on Instagram ads, you grow your following from the people who are already your customers.</p>
+          </article>
+          <article class="rv">
+            <h3>Real-World Gaming Meets Social Media: A New Way to Connect</h3>
+            <p>iYiYi is not just a social media growth tool. It is also an arcade of real-world games that bring people together. Play Laser Tag using your phone camera to aim and tag real players around you. Join a 100-player Battle Royale on a shrinking GPS zone across the real map. Challenge someone nearby to chess, or play party games at a gathering.</p>
+            <p>The gaming and social features work together: you discover people through games, then follow them on social media. For businesses, hosting game events draws foot traffic and converts players into followers. It is the only app that combines real-world gaming with social media growth in one platform.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="sec-head rv">
+          <span class="mono">FAQ</span>
+          <div><h2>Everything you need to know about iYiYi.</h2></div>
+        </div>
+        <div class="faq-list rv">
+          <details class="faq-item">
+            <summary>How does iYiYi help me grow my social media followers?</summary>
+            <p>iYiYi shows your profile to everyone within 150 feet of you. When someone taps the "Follow Everywhere" button on your profile, they instantly follow you on Instagram, TikTok, YouTube, Snapchat and X. For small businesses, your menu, booking page and all social links appear in one profile that nearby customers see automatically. It is the fastest way to convert foot traffic into social media followers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is iYiYi free to use?</summary>
+            <p>Yes. iYiYi is completely free to download and use. You can play Laser Tag and Battle Royale, discover people nearby, and get followed on all platforms at no cost. Optional in-app purchases include additional weapons for the Armory and extended discovery ranges for businesses that want to reach beyond 150 feet.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What social media platforms does iYiYi support?</summary>
+            <p>iYiYi supports one-tap following on Instagram, TikTok, YouTube, Snapchat and X (formerly Twitter). When someone taps "Follow Everywhere" on your profile, they follow you on all connected platforms simultaneously. You can also add your website, booking page and menu to your profile.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can small businesses use iYiYi for marketing?</summary>
+            <p>Small businesses appear on iYiYi's live map and in the Nearby feed for everyone within 150 feet. You get a combined profile with your menu, booking page, website and all social links. Customers follow you on every platform in one tap. You can also create events to drive foot traffic, get tagged in customer photos for organic visibility, and track analytics to see who is viewing your profile.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What real-world games can I play on iYiYi?</summary>
+            <p>iYiYi features six real-world games: Laser Tag (aim with your phone camera to tag real players nearby), Battle Royale (up to 100 players on a shrinking GPS zone across the real map), Chess (with matchmaking and video calls), Beside Them (find the imposter among friends), Spider Spider 123 (a party game for groups), and What's The Word (a fast word game). All games use your phone camera, GPS or both.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is iYiYi different from other social media growth tools?</summary>
+            <p>Most social media growth tools focus on online strategies like hashtags, posting schedules and paid ads. iYiYi is the only app that grows your following from real-world interactions. It converts people who are physically near you into followers across every major platform with one tap. Plus it includes real-world games that bring people together and create natural opportunities to connect.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is iYiYi available on Android?</summary>
+            <p>Yes. iYiYi is available on Android through <a href="https://play.google.com/store/apps/details?id=com.iyiyi.app">Google Play</a>, on iPhone through the <a href="https://apps.apple.com/app/id6445996160">App Store</a>, and on the web at app.iyiyi.xyz. The web version works on any device with a browser. You can also <a href="/apk">download the Android APK</a> directly to install it without the Play Store.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <div class="final rv">
+        <img class="icon" src="/img/icon.webp" alt="iYiYi app icon" width="72" height="72" />
+        <span class="mono">Start growing today</span>
+        <h2>Your next followers are already nearby.</h2>
+        <p class="sub">Download iYiYi and start growing your social media following from the people around you. Free to download for small businesses, creators and everyone else.</p>
         <div class="cta">
-          <a class="btn btn-launch btn-lg" href="https://apps.apple.com/app/id6445996160">Download for iPhone</a>
-          <a class="btn btn-launch btn-lg" href="https://play.google.com/store/apps/details?id=com.iyiyi.app">Get it on Android</a>
-          <a class="glass btn btn-lg" href="https://app.iyiyi.xyz">Open on the web</a>
+          <a class="btn btn-ink btn-lg" href="https://apps.apple.com/app/id6445996160">Download for iPhone</a>
+          <a class="btn btn-ink btn-lg" href="https://play.google.com/store/apps/details?id=com.iyiyi.app">Get it on Android</a>
+          <a class="btn btn-line btn-lg" href="https://app.iyiyi.xyz">Open on the web</a>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
-    <div class="wrap foot">
-      <div>© 2026 iYiYi LLC — Social Media Growth App for Small Businesses &amp; Creators</div>
-      <nav aria-label="Footer navigation">
-        <a href="/shop/">Shop</a>
-        <a href="https://app.iyiyi.xyz">Launch App</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/child-safety">Child safety</a>
-        <a href="/delete-account">Delete account</a>
-        <a href="mailto:info@iyiyi.xyz">Contact</a>
-      </nav>
-      <nav class="foot-soc" aria-label="Follow iYiYi">
-        <a href="https://instagram.com/iyiyiapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram @iyiyiapp</span></a>
-        <a href="https://www.tiktok.com/@iyiyiguy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok @iyiyiguy</span></a>
-        <a href="https://www.youtube.com/@iYiYiapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>YouTube @iYiYiapp</span></a>
-        <a href="https://www.youtube.com/@iyiyiguy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>YouTube @iyiyiguy</span></a>
-        <a href="https://www.facebook.com/profile.php?id=100076746220864" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
-      </nav>
+    <div class="shell">
+      <div class="wordmark" aria-hidden="true">iYiYi</div>
+      <div class="foot-grid">
+        <div>© 2026 iYiYi LLC — Social Media Growth App for Small Businesses &amp; Creators</div>
+        <nav aria-label="Footer navigation">
+          <a href="/shop/">Shop</a>
+          <a href="https://app.iyiyi.xyz">Launch App</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/child-safety">Child safety</a>
+          <a href="/delete-account">Delete account</a>
+          <a href="mailto:info@iyiyi.xyz">Contact</a>
+        </nav>
+        <nav class="foot-soc" aria-label="Follow iYiYi">
+          <a href="https://instagram.com/iyiyiapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>@iyiyiapp</span></a>
+          <a href="https://www.tiktok.com/@iyiyiguy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>@iyiyiguy</span></a>
+          <a href="https://www.youtube.com/@iYiYiapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>@iYiYiapp</span></a>
+          <a href="https://www.youtube.com/@iyiyiguy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>@iyiyiguy</span></a>
+          <a href="https://www.facebook.com/profile.php?id=100076746220864" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
+        </nav>
+      </div>
     </div>
   </footer>
+
 <script>
+  document.documentElement.classList.add('js');
+  // Sticky header state
+  var onScroll = function () { document.documentElement.classList.toggle('scrolled', window.scrollY > 10); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Reveals
+  (function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    document.querySelectorAll('.rv').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); return; }
+      io.observe(el);
+    });
+  })();
   // Language menu: remember the visitor's choice so the auto-language redirect respects it.
   (function () {
     var menu = document.getElementById('lang-menu');
@@ -795,13 +896,12 @@
       if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
   })();
-  // Android visitors: send the generic "Get the app" links to Google Play instead of the App Store.
+  // Android visitors: send the generic app links to Google Play instead of the App Store.
   if (/Android/i.test(navigator.userAgent)) {
     document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
       if (!a.classList.contains('store') && !/iPhone/.test(a.textContent)) a.href = 'https://play.google.com/store/apps/details?id=com.iyiyi.app';
     });
   }
 </script>
-<script src="/liquid-glass.js" defer></script>
 </body>
 </html>
