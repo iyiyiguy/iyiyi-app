@@ -127,7 +127,7 @@ d.querySelector('a').onclick=closeAll;
 d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{x.q+=+b.dataset.d;if(x.q<1)cart.splice(i,1);save();render()});
 d.querySelector('.rm').onclick=()=>{cart.splice(i,1);save();render()};$('items').append(d)});
 $('co').disabled=!cart.length;
-$('conote').textContent=cart.length>1?'Each style is checked out separately, one after the other. Choose the same size and color on the payment page.':cart.length?'You will confirm your options and enter your address on the secure Stripe page.':''}
+$('conote').textContent=cart.length>1?'Each style is checked out separately, one after the other. Choose the same size, color and quantity on the payment page.':cart.length?'You will confirm your options and enter your address on the secure Stripe page.':''}
 $('co').onclick=()=>{if(!cart.length)return;const x=cart[0];location.href=P[x.p].u+'?prefilled_quantity='+x.q+'&client_reference_id='+encodeURIComponent([x.c,x.s].filter(Boolean).join('_').replace(/[^\w-]+/g,'-'));
 cart.shift();save()};
 addEventListener('hashchange',()=>{closeAll();route()});route();render();
