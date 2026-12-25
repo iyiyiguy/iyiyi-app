@@ -59,3 +59,10 @@ h1{font-size:16px;font-weight:500}
 #hero{text-align:center;padding:28px 24px 12px}#hero img{width:min(420px,78vw);height:auto;margin:0 auto 14px;display:block}#hero h1{font-size:18px}#hero p{color:#777;margin-top:6px}
 .pinkl{color:#e0127e}
 @media(max-width:700px){header{padding:16px 12px}nav{gap:14px}.nm{display:none}}
+#zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#ecebeb;color:#000;overflow:hidden}
+#zst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#zimg{width:min(100vw,100dvh);height:auto;max-height:100dvh;object-fit:contain;pointer-events:none}
+#zoom .x{background:#fff;border:1px solid #000;top:14px;right:14px;width:44px;height:44px;padding:0;line-height:1}
+#zb{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px;pointer-events:none}#zb button{pointer-events:auto;min-width:44px;min-height:44px}#zs{display:flex;gap:8px;flex-wrap:wrap}#zs .on{background:#000;color:#fff;border-color:#000}#zb button:disabled{opacity:.4;cursor:default}
+#zh{position:absolute;left:16px;top:26px;font-size:11px;color:#444;pointer-events:none}
+.zt{color:#777;text-align:center;margin-top:8px;grid-column:-2/-1}

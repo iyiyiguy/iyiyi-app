@@ -22,14 +22,13 @@ $('grid').style.display=cur?'none':'grid';if($('hero'))$('hero').style.display=c
 if(!cur)return;ps=one(cur);pc=cur.cs?(pick[+h]||cur.cs[0].n):null;$('perr').textContent='';$('pname').textContent=cur.n;$('pprice').textContent='$'+pr(cur)+'.00';$('pdesc').textContent=cur.f+(cur.c?' / '+cur.c:'');
 shots();swatches($('pcs'),cur,()=>pc,c=>{pc=pick[+h]=c;shots()},$('pcl'));
 sizeBtns($('psz'),cur,()=>ps,s=>{ps=s;$('perr').textContent=''})}
-function shots(){flip=0;const g=im(cur,pc);$('pimg').src=g.i;$('pimg').alt=cur.n+(pc?', '+pc:'');
-$('thumbs').innerHTML='';[g.i,g.b,...cur.m].forEach((u,j)=>{const t=document.createElement('img');t.src=u;t.alt=cur.cs?(j?'Front':'Back'):cur.p?(j?'Close-up':'Flag'):j==0?'Front':j==1?'Back':'On model';t.className=j?'':'on';t.onclick=()=>{flip=0;$('pimg').src=u;[...$('thumbs').children].forEach(c=>c.className=c===t?'on':'')};$('thumbs').append(t)})}
-var flip=0,base='';const pf=on=>{if(!cur)return;const g=im(cur,pc),o=[...$('thumbs').children].find(c=>c.className==='on');if(on&&!flip){base=o?o.getAttribute('src'):g.i;$('pimg').src=base===g.b?g.i:g.b;flip=1}else if(!on&&flip){$('pimg').src=base;flip=0}};
-$('pimg').onpointerenter=e=>{if(e.pointerType==='mouse')pf(1)};$('pimg').onpointerleave=e=>{if(e.pointerType==='mouse')pf(0)};$('pimg').onclick=()=>pf(!flip);$('pimg').style.cursor='pointer';
+function shots(){const g=im(cur,pc);$('pimg').src=g.i;$('pimg').alt=cur.n+(pc?', '+pc:'');
+$('thumbs').innerHTML='';[g.i,g.b,...cur.m].forEach((u,j)=>{const t=document.createElement('img');t.src=u;t.alt=cur.cs?(j?'Front':'Back'):cur.p?(j?'Close-up':'Flag'):j==0?'Front':j==1?'Back':'On model';t.className=j?'':'on';t.onclick=()=>{$('pimg').src=u;[...$('thumbs').children].forEach(c=>c.className=c===t?'on':'')};$('thumbs').append(t)})}
+$('pimg').onclick=()=>{const g=im(cur,pc),s=[...$('thumbs').children].map(x=>[x.alt,x.getAttribute('src')]);openZoom(s,$('pimg').getAttribute('src'),cur.n)};$('pimg').style.cursor='zoom-in';$('pimg').title='Click to zoom in';
 $('padd').onclick=()=>{if(!ps){$('perr').textContent='Please choose a size';return}add(P.indexOf(cur),ps,pc)};
 function openQV(k){qk=k;const p=P[k];let f=0;qs=one(p);qc=p.cs?(pick[k]||p.cs[0].n):null;const show=()=>{const g=im(p,qc);$('qimg').src=f?g.b:g.i};show();$('qname').textContent=p.n;$('qprice').textContent='$'+pr(p)+'.00';$('qdesc').textContent=p.f+(p.c?' / '+p.c:'');swatches($('qcs'),p,()=>qc,c=>{qc=pick[k]=c;show()},$('qcl'));$('qerr').textContent='';$('qfull').href='#'+k;
 sizeBtns($('qsz'),p,()=>qs,s=>{qs=s;$('qerr').textContent=''});
-$('qimg').onclick=()=>{f^=1;show()};$('qimg').onpointerenter=e=>{if(e.pointerType==='mouse'){f=1;show()}};$('qimg').onpointerleave=e=>{if(e.pointerType==='mouse'){f=0;show()}};$('qimg').style.cursor='pointer';$('qimg').title='Click to see the other side';
+$('qimg').onclick=()=>{const g=im(p,qc);openZoom([[p.cs?'Back':p.p?'Flag':'Front',g.i],[p.cs?'Front':p.p?'Close-up':'Back',g.b]],g.i,p.n)};$('qimg').onpointerenter=e=>{if(e.pointerType==='mouse'){f=1;show()}};$('qimg').onpointerleave=e=>{if(e.pointerType==='mouse'){f=0;show()}};$('qimg').style.cursor='zoom-in';$('qimg').title='Click to zoom in';
 $('ov').className='open';$('qvm').className='open'}
 $('qadd').onclick=()=>{if(!qs){$('qerr').textContent='Please choose a size';return}add(qk,qs,qc);closeAll();openCart()};
 $('qfull').onclick=closeAll;
@@ -37,7 +36,22 @@ function add(p,s,c){const e=cart.find(x=>x.p===p&&x.s===s&&(x.c||null)===(c||nul
 function closeAll(){['ov','qvm','drawer'].forEach(i=>$(i).classList.remove('open'));$('ov').className=''}
 function openCart(){$('ov').className='open';$('qvm').classList.remove('open');$('drawer').classList.add('open')}
 $('ov').onclick=closeAll;$('qx').onclick=closeAll;$('dx').onclick=closeAll;$('cartbtn').onclick=openCart;
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('zoom').open)$('zoom').close();else closeAll()});
+// Full screen zoom: click or tap to zoom, scroll or pinch for more, drag to move around.
+document.body.insertAdjacentHTML('beforeend','<dialog id="zoom" aria-label="Zoomed photo"><div id="zst"><img id="zimg" alt="" draggable="false"></div><button class="x" id="zx" aria-label="Close">&times;</button><div id="zb"><span id="zs"></span><button id="zo" aria-label="Zoom out">&minus;</button><button id="zi" aria-label="Zoom in">+</button></div><p id="zh"></p></dialog>');
+const big=u=>u.includes('/wendy/flag')?'/shop/img/wendy/flag-zoom.jpg':u.replace('-v2.jpg','-zoom.jpg');
+let zs=1,zx=0,zy=0,zmax=5;const zst=$('zst'),zimg=$('zimg'),pts=new Map();
+function zput(){const w=zst.clientWidth,h=zst.clientHeight,mx=Math.max(0,(zimg.offsetWidth*zs-w)/2),my=Math.max(0,(zimg.offsetHeight*zs-h)/2);zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));zimg.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`;zst.style.cursor=zs>1?'grab':'zoom-in';$('zh').style.opacity=zs>1?0:1;$('zo').disabled=zs<=1;$('zi').disabled=zs>=zmax}
+function zto(s,cx,cy){const b=zst.getBoundingClientRect(),x=(cx??b.left+b.width/2)-b.left-b.width/2,y=(cy??b.top+b.height/2)-b.top-b.height/2;s=Math.min(zmax,Math.max(1,s));zx=x-(x-zx)*s/zs;zy=y-(y-zy)*s/zs;zs=s;zput()}
+function zshow(u){zimg.src=u;zs=1;zx=zy=0;zput();const b=big(u);if(b!==u){const n=new Image();n.onload=()=>{if($('zoom').open&&zimg.getAttribute('src')===u){zimg.src=b;zput()}};n.src=b}zmax=b!==u?6:3}
+function openZoom(list,u,name){$('zs').innerHTML='';list.forEach(([n,s],j)=>{const b=document.createElement('button');b.textContent=n==='On model'?n+(list.filter(x=>x[0]===n).length>1?' '+(j-1):''):n;b.className=s===u?'on':'';b.onclick=()=>{[...$('zs').children].forEach(c=>c.className=c===b?'on':'');zshow(s)};$('zs').append(b)});
+zimg.alt=name;$('zh').textContent=matchMedia('(hover:none)').matches?'Tap or pinch to zoom, drag to move':'Click or scroll to zoom, drag to move';$('zoom').showModal();zshow(u)}
+$('zx').onclick=()=>$('zoom').close();$('zi').onclick=()=>zto(zs*1.6);$('zo').onclick=()=>zto(zs/1.6);zimg.onload=zput;addEventListener('resize',()=>{if($('zoom').open)zput()});
+zst.addEventListener('wheel',e=>{e.preventDefault();zto(zs*Math.exp(-e.deltaY*.002),e.clientX,e.clientY)},{passive:false});
+let moved=0,pd=0;
+zst.onpointerdown=e=>{zst.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;else{moved=99;pd=0}};
+zst.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(zs>1){zx+=dx;zy+=dy;zput()}}else{const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zto(zs*d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}};
+zst.onpointerup=zst.onpointercancel=e=>{const had=pts.delete(e.pointerId);if(pts.size<2)pd=0;if(had&&e.type==='pointerup'&&!pts.size&&moved<8)zto(zs>1?1:3,e.clientX,e.clientY)};
 function render(){const n=cart.reduce((a,x)=>a+x.q,0);$('cnt').textContent=n;$('sub').textContent='$'+cart.reduce((a,x)=>a+x.q*pr(P[x.p]),0);
 $('items').innerHTML=cart.length?'':'<p class="note" style="padding:24px 0">Your cart is empty.</p>';
 cart.forEach((x,i)=>{const p=P[x.p],d=document.createElement('div');d.className='it';
@@ -49,4 +63,4 @@ $('co').disabled=!cart.length;
 $('conote').textContent=cart.length>1?'Each style is checked out separately, one after the other. Choose the same size, color and quantity on the payment page.':cart.length?'You will confirm your options and enter your address on the secure Stripe page.':''}
 $('co').onclick=()=>{if(!cart.length)return;const x=cart[0];location.href=P[x.p].u+'?prefilled_quantity='+x.q+'&client_reference_id='+encodeURIComponent([x.c,x.s].filter(Boolean).join('_').replace(/[^\w-]+/g,'-'));
 cart.shift();save()};
-addEventListener('hashchange',()=>{closeAll();route()});route();render();
+addEventListener('hashchange',()=>{closeAll();if($('zoom').open)$('zoom').close();route()});route();render();
