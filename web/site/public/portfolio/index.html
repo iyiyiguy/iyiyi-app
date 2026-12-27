@@ -102,6 +102,11 @@ footer h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; }
 .shot img { width: 100%; height: auto; transition: transform .4s ease; }
 .shot:hover img { transform: scale(1.03); }
 .shot:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.cast { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.cast.sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+.cast .shot { margin-bottom: 0; }
+@media (max-width: 860px) { .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cast.sheets { grid-template-columns: 1fr; } }
 dialog.lb { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
 dialog.lb::backdrop { background: rgba(6, 5, 16, .88); }
 dialog.lb img { max-width: 94vw; max-height: 88vh; width: auto; border-radius: 12px; }
@@ -158,6 +163,7 @@ dialog.lb button { position: fixed; top: max(16px, env(safe-area-inset-top, 0px)
       <a href="#lvac">LVAC</a>
       <a href="#merch">Merch</a>
       <a href="#threed">3D</a>
+      <a href="#characters">Characters</a>
       <a href="#illustration">Illustration</a>
       <a href="#photography">Photography</a>
       <a href="#gear">Gear</a>
@@ -283,6 +289,16 @@ dialog.lb button { position: fixed; top: max(16px, env(safe-area-inset-top, 0px)
     <h2>Low-poly worlds</h2>
     <p class="sub">Characters, armor and scenes modeled and rendered in Blender.</p>
     <div class="gallery two"><button class="shot" data-full="/portfolio/img/3d-1.jpg" aria-label="View larger: Blender render: armored characters in a snowy field"><img loading="lazy" width="1600" height="900" src="/portfolio/img/3d-1.jpg" alt="Blender render: armored characters in a snowy field"></button><button class="shot" data-full="/portfolio/img/3d-2.jpg" aria-label="View larger: Blender render: knights in a castle courtyard"><img loading="lazy" width="1600" height="900" src="/portfolio/img/3d-2.jpg" alt="Blender render: knights in a castle courtyard"></button><button class="shot" data-full="/portfolio/img/3d-3.jpg" aria-label="View larger: Blender render: a knight beside a low-poly bull"><img loading="lazy" width="1600" height="900" src="/portfolio/img/3d-3.jpg" alt="Blender render: a knight beside a low-poly bull"></button><button class="shot" data-full="/portfolio/img/3d-4.jpg" aria-label="View larger: Blender render: characters and a llama in a green-lit courtyard"><img loading="lazy" width="1600" height="900" src="/portfolio/img/3d-4.jpg" alt="Blender render: characters and a llama in a green-lit courtyard"></button></div>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="wrap">
+    <span class="eyebrow">Character design</span>
+    <h2>Characters</h2>
+    <p class="sub">The cast of my comedy shorts and anime dance series, with the character sheets that keep them consistent from shot to shot.</p>
+    <div class="cast"><button class="shot" data-full="/portfolio/img/char-wendy-3d.jpg" aria-label="View larger: Wendy Ortiz · 3D"><img loading="lazy" width="1120" height="1500" src="/portfolio/img/char-wendy-3d.jpg" alt="3D character of Wendy Ortiz, full body in a black crop top and cargo jeans"><span class="cap">Wendy Ortiz · 3D</span></button><button class="shot" data-full="/portfolio/img/char-wendy-anime.jpg" aria-label="View larger: Wendy Ortiz · Anime"><img loading="lazy" width="1125" height="1500" src="/portfolio/img/char-wendy-anime.jpg" alt="Anime portrait of Wendy Ortiz with long black hair and gold hoops"><span class="cap">Wendy Ortiz · Anime</span></button><button class="shot" data-full="/portfolio/img/char-duke-3d.jpg" aria-label="View larger: Duke Dennis · 3D"><img loading="lazy" width="1125" height="1500" src="/portfolio/img/char-duke-3d.jpg" alt="3D character of Duke Dennis, full body in a black hoodie and beanie"><span class="cap">Duke Dennis · 3D</span></button><button class="shot" data-full="/portfolio/img/char-duke-anime.jpg" aria-label="View larger: Duke Dennis · Anime"><img loading="lazy" width="1125" height="1500" src="/portfolio/img/char-duke-anime.jpg" alt="Anime portrait of Duke Dennis with a diamond grill and silver chains"><span class="cap">Duke Dennis · Anime</span></button></div>
+    <div class="cast sheets"><button class="shot" data-full="/portfolio/img/char-dancer.jpg" aria-label="View larger: The Dancer"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-dancer.jpg" alt="Anime character sheet: shaggy-haired dancer in a white V-neck, front, back and close-up"><span class="cap">The Dancer</span></button><button class="shot" data-full="/portfolio/img/char-alibaba.jpg" aria-label="View larger: Alibaba"><img loading="lazy" width="1600" height="900" src="/portfolio/img/char-alibaba.jpg" alt="Anime character sheet: Alibaba in a cream and black letterman jacket, full body and close-up"><span class="cap">Alibaba</span></button><button class="shot" data-full="/portfolio/img/char-space-buns.jpg" aria-label="View larger: Space Buns · Episode 1 lead"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-space-buns.jpg" alt="Anime character sheet: girl with blonde and pink space buns in a lilac puffer"><span class="cap">Space Buns · Episode 1 lead</span></button><button class="shot" data-full="/portfolio/img/char-silver-hair.jpg" aria-label="View larger: Silver Hair · Episode 2 lead"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-silver-hair.jpg" alt="Anime character sheet: girl with long silver hair in a white fur jacket"><span class="cap">Silver Hair · Episode 2 lead</span></button><button class="shot" data-full="/portfolio/img/char-moto-jacket.jpg" aria-label="View larger: Moto Jacket · Episode 1"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-moto-jacket.jpg" alt="Anime character sheet: girl with long brown hair in a fur-collar moto jacket"><span class="cap">Moto Jacket · Episode 1</span></button><button class="shot" data-full="/portfolio/img/char-red-bomber.jpg" aria-label="View larger: Red Bomber · Episode 1"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-red-bomber.jpg" alt="Anime character sheet: girl with a black bob in a red bomber jacket"><span class="cap">Red Bomber · Episode 1</span></button><button class="shot" data-full="/portfolio/img/char-cyan-vest.jpg" aria-label="View larger: Cyan Vest · Episode 2"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-cyan-vest.jpg" alt="Anime character sheet: girl with short pink hair in a cyan puffer vest"><span class="cap">Cyan Vest · Episode 2</span></button><button class="shot" data-full="/portfolio/img/char-black-coat.jpg" aria-label="View larger: Black Coat · Episode 2"><img loading="lazy" width="1600" height="905" src="/portfolio/img/char-black-coat.jpg" alt="Anime character sheet: girl with long red hair in a black leather coat"><span class="cap">Black Coat · Episode 2</span></button></div>
   </div>
 </section>
 
