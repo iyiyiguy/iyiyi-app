@@ -110,6 +110,11 @@ td b{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;font-siz
 .lookgrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--line);transition:transform .2s}
 .lookgrid img:hover{transform:scale(1.03)}
 .lookgrid img.wide{grid-column:span 2;aspect-ratio:auto;height:100%}
+.bgart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.08;pointer-events:none}
+.idea-side{position:absolute;right:70px;top:110px;width:270px;transform:rotate(9deg);filter:drop-shadow(16px 16px 0 rgba(13,14,17,.85))}
+.serbg{position:absolute;left:0;bottom:-10px;width:58%;opacity:.14;pointer-events:none}
+.seam{position:absolute;top:-130px;right:4%;width:380px;border:6px solid var(--paper);box-shadow:12px 12px 0 var(--volt);transform:rotate(2deg);z-index:5}
+@media(max-width:1060px){.idea-side,.seam{display:none}}
 .rev{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
 .rev.vis{opacity:1;transform:none}
 </style>
@@ -130,7 +135,8 @@ td b{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;font-siz
 <p class="note">Colin Phillips · December 2026 · Independent concept. Proposed talent only — nobody has been contacted, and nothing here implies endorsement.</p>
 </div></header>
 
-<section class="gold" id="idea"><div class="wrap rev">
+<section class="gold" id="idea" style="position:relative;overflow:hidden"><div class="wrap rev" style="position:relative">
+<img class="idea-side" src="img/cutout-freshice.png" alt="W Fresh Ice body spray" loading="lazy">
 <span class="chip">The idea</span>
 <h2 class="sec" style="margin-top:18px">No ad reads. They just use it.</h2>
 <div class="prods">
@@ -139,7 +145,7 @@ td b{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;font-siz
 <p class="lede">Every video is a challenge, a prank or a routine where the creator actually uses W on camera. The product is part of the game, so viewers don’t skip it — and over a series it starts to look like what it is: something he really uses.</p>
 </div></section>
 
-<section class="light" id="deal"><div class="wrap rev">
+<section class="light" id="deal" style="position:relative;overflow:hidden"><img class="bgart" src="img/scene-firstclass-splash.jpg" alt="" aria-hidden="true" loading="lazy"><div class="wrap rev" style="position:relative;z-index:1">
 <span class="chip">The deal</span>
 <h2 class="sec" style="margin-top:18px">Sign each creator for 5 to 10 videos</h2>
 <div class="deal">
@@ -195,8 +201,9 @@ td b{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;font-siz
 <button data-s="s3" style="border-color:var(--volt);color:var(--volt)">“The Smell Test”</button>
 </div>
 
-<div class="series on" id="s1">
-<div><span class="chip">Airrack · Story · 8 videos</span>
+<div class="series on" id="s1" style="position:relative">
+<img class="serbg" src="img/scene-beach.jpg" alt="" aria-hidden="true" loading="lazy">
+<div style="position:relative;z-index:1"><span class="chip">Airrack · Story · 8 videos</span>
 <h3 style="margin-top:16px">“Nobody Smelled Me”</h3>
 <p class="lede">He secretly lives somewhere he shouldn’t for days, with nothing but a W kit. The test of the whole video is whether anyone notices him.</p>
 <ul><li><b>Videos 1 and 2:</b> three days in a stadium, then a Las Vegas casino.</li><li><b>Videos 3 to 7:</b> viewers vote on the next hideout.</li><li><b>Video 8:</b> one full week, one kit, the hardest location yet.</li></ul></div>
@@ -299,23 +306,19 @@ td b{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;font-siz
 </table>
 <p style="margin-top:28px;font-size:15.5px;max-width:860px">The nine sponsorship creators need quotes too; Sauce Gardner’s listed ambassador package is $120,000. Nobody has been contacted. W pays the talent directly, and every deal starts with two videos before the rest of the series is owed.</p>
 <p class="src">Sources: SponsorRadar estimate, December 2026; OpenSponsorship listing for Ahmad “Sauce” Gardner.</p>
+<img src="img/scene-cigar-lounge.jpg" alt="W Net Worth in a cigar lounge" loading="lazy" style="width:100%;height:320px;object-fit:cover;margin-top:48px;display:block">
 </div></section>
 
-<section id="look"><div class="wrap rev">
+<section id="look" style="position:relative"><img class="seam" src="img/scene-desert.jpg" alt="W First Class in the desert" loading="lazy"><div class="wrap rev">
 <span class="chip">The look</span>
 <h2 class="sec" style="margin-top:18px">Shot on W. Styled for W.</h2>
 <p class="lede soft">Concept product shots made from W&rsquo;s real packaging &mdash; this is the visual language the campaign ships with.</p>
 <div class="lookgrid">
 <img src="img/scene-networth-slate.jpg" alt="Net Worth on wet slate" loading="lazy">
-<img src="img/scene-firstclass-splash.jpg" alt="First Class in a water splash" loading="lazy">
-<img src="img/scene-spray-powder.jpg" alt="W body spray powder burst" loading="lazy">
 <img src="img/scene-gym-duo.jpg" alt="W body wash and spray in the locker room" loading="lazy">
 <img src="img/scene-wavebreaker-ice.jpg" alt="Wave Breaker on ice" loading="lazy">
 <img src="img/scene-freshice-white.jpg" alt="Fresh Ice" loading="lazy">
-<img src="img/scene-beach.jpg" alt="Net Worth at the beach" loading="lazy">
-<img src="img/scene-desert.jpg" alt="First Class in the desert" loading="lazy">
 <img src="img/scene-cyberpunk.jpg" alt="First Class in a cyberpunk city" loading="lazy">
-<img src="img/scene-cigar-lounge.jpg" alt="Net Worth in a cigar lounge" loading="lazy">
 <img src="img/scene-joe-mirror.jpg" alt="Animated character spraying W at the mirror" loading="lazy">
 </div>
 <p class="src">Concept visuals generated from the real W product photos. Not W marketing.</p>
