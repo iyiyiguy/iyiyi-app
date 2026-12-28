@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Palette — Rebrand Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070D; --bg2:#0E0C16; --card:#13101F; --line:#241F38;
+  --vio:#8B5CF6; --vio2:#A78BFA; --hot:#E879F9; --lime:#CCFF00;
+  --txt:#F2F0FA; --dim:#9B94B8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* concept banner */
+.concept{position:fixed;top:0;left:0;right:0;z-index:60;background:#000;color:#bbb;font-size:11.5px;letter-spacing:.04em;text-align:center;padding:7px 14px}
+.concept b{color:var(--vio2)}
+
+/* nav */
+nav{position:fixed;top:30px;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,7,13,.72);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo .dot{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 40deg,#8B5CF6,#E879F9,#CCFF00,#38BDF8,#8B5CF6)}
+.nav-l{display:flex;gap:22px;font-size:13.5px;color:var(--dim);font-weight:500}
+.nav-l a:hover{color:#fff}
+.nav-cta{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid var(--line);transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-vio{background:var(--vio);border-color:var(--vio);color:#fff;box-shadow:0 4px 24px rgba(139,92,246,.45)}
+.btn-ghost{background:transparent;color:var(--txt)}
+.btn-lime{background:var(--lime);border-color:var(--lime);color:#0a0a0a}
+
+/* hero */
+.hero{position:relative;padding:150px 0 60px;min-height:92vh;display:flex;flex-direction:column;justify-content:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg .cols{position:absolute;inset:-6% -2%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;transform:rotate(-2deg)}
+.hero-bg video{width:100%;height:31%;object-fit:cover;border-radius:14px;margin-bottom:14px;opacity:.95}
+.hcol{display:flex;flex-direction:column}
+.hcol:nth-child(2){margin-top:-60px}.hcol:nth-child(3){margin-top:-120px}.hcol:nth-child(4){margin-top:-30px}
+.hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 55%,rgba(8,7,13,.93) 0%,rgba(8,7,13,.72) 42%,rgba(8,7,13,.45) 100%)}
+.hero-in{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vio2);background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:.98;letter-spacing:-.03em;font-weight:700;max-width:900px}
+.hero h1 .g{background:linear-gradient(92deg,var(--vio2),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:22px;font-size:18px;color:var(--dim);max-width:560px;line-height:1.6}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-cta .btn{padding:15px 28px;font-size:15px}
+.hero-stats{margin-top:54px;display:flex;gap:44px;flex-wrap:wrap}
+.hstat .n{font-family:'Space Grotesk';font-size:30px;font-weight:700}
+.hstat .l{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.marq-in{display:flex;gap:46px;white-space:nowrap;animation:mq 28s linear infinite;font-family:'Space Grotesk';font-weight:600;font-size:14px;color:var(--dim)}
+.marq-in b{color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.sec-k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vio2);margin-bottom:14px}
+.sec-h{font-size:clamp(32px,4.4vw,56px);font-weight:700;letter-spacing:-.025em;line-height:1.04;max-width:760px}
+.sec-p{margin-top:18px;color:var(--dim);font-size:16.5px;line-height:1.65;max-width:620px}
+
+/* try bar */
+.try{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.try-box{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.try-bar{display:flex;gap:12px;align-items:center;background:#0B0914;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 20px}
+.try-bar input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:15px;font-family:'Inter'}
+.try-bar input::placeholder{color:#5d5680}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12.5px;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--vio);color:#fff}
+.chip.on{background:rgba(139,92,246,.16);border-color:var(--vio);color:#fff}
+.try-out{margin-top:20px;position:relative;border-radius:16px;overflow:hidden;background:#0B0914;border:1px solid var(--line);aspect-ratio:16/7.2}
+.try-out video{width:100%;height:100%;object-fit:cover}
+.try-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(11,9,20,.92);z-index:2}
+.try-load.show{display:flex}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--vio);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.try-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px;color:var(--dim)}
+.try-meta b{color:var(--lime)}
+.demo-tag{position:absolute;top:12px;left:12px;z-index:3;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.65);border:1px solid var(--line);padding:5px 10px;border-radius:7px;color:var(--dim)}
+
+/* showcase grid */
+.grid{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--vio);box-shadow:0 20px 50px rgba(139,92,246,.22)}
+.tile video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tile .tt{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(180deg,transparent,rgba(5,4,10,.92));display:flex;justify-content:space-between;align-items:flex-end}
+.tile .tn{font-family:'Space Grotesk';font-weight:600;font-size:15px}
+.tile .tm{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--vio2);background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.4);padding:4px 9px;border-radius:6px}
+.tile.big{grid-column:span 2}
+
+/* split pitch rows */
+.rows{margin-top:52px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.row.rev{grid-template-columns:.9fr 1.1fr}
+.row .rt{padding:44px}
+.row .rv{position:relative;min-height:320px}
+.row .rv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.row h3 span{color:var(--vio2)}
+.row p{color:var(--dim);font-size:15px;line-height:1.65}
+.row ul{margin-top:16px;display:grid;gap:10px}
+.row li{list-style:none;display:flex;gap:10px;font-size:14.5px;color:#CEC9E4}
+.row li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--lime);margin-top:6px;flex:none}
+.pricepill{display:inline-block;margin-top:20px;font-family:'Space Grotesk';font-weight:700;font-size:14px;background:rgba(204,255,0,.1);border:1px solid rgba(204,255,0,.35);color:var(--lime);padding:9px 16px;border-radius:10px}
+
+/* arena */
+.arena{background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.14),transparent 55%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prize{font-family:'Space Grotesk';font-weight:700;font-size:clamp(60px,9vw,120px);letter-spacing:-.04em;line-height:1;background:linear-gradient(92deg,var(--lime),var(--vio2),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.arena-grid{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.entry video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.entry .eb{padding:16px}
+.entry .en{font-family:'Space Grotesk';font-weight:600;font-size:15px}
+.entry .ec{font-size:12px;color:var(--dim);margin-top:3px}
+.vote{margin-top:12px;display:flex;align-items:center;gap:10px}
+.vbtn{flex:1;text-align:center;padding:9px;border-radius:9px;border:1px solid var(--line);font-weight:700;font-size:13px;cursor:pointer;transition:.15s;background:transparent;color:var(--txt);font-family:'Inter'}
+.vbtn:hover{border-color:var(--vio)}
+.vbtn.voted{background:var(--vio);border-color:var(--vio)}
+.vcount{font-family:'Space Grotesk';font-weight:700;font-size:14px;color:var(--vio2);min-width:52px;text-align:right}
+.arena-rules{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.arena-rules b{color:var(--txt)}
+
+/* creators */
+.ccards{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.cc .ic{font-size:26px;margin-bottom:16px}
+.cc h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.cc p{font-size:14px;color:var(--dim);line-height:1.6}
+.cc .tag{position:absolute;top:18px;right:18px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(204,255,0,.35);padding:4px 9px;border-radius:6px}
+
+/* checklist */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
+.ck{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.ck.bad{border-color:rgba(255,80,80,.25)}
+.ck .ch{font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.ck.bad .ch{color:#FF8A8A}.ck.good .ch{color:var(--lime)}
+.ck ul{display:grid;gap:11px}
+.ck li{list-style:none;font-size:14px;color:#CEC9E4;display:flex;gap:10px;line-height:1.5}
+.ck.bad li::before{content:"✕";color:#FF8A8A;font-weight:800}
+.ck.good li::before{content:"✓";color:var(--lime);font-weight:800}
+
+/* footer cta */
+.fin{padding:110px 0;text-align:center;position:relative;overflow:hidden}
+.fin h2{font-size:clamp(36px,5.5vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.fin p{margin:20px auto 0;max-width:520px;color:var(--dim);font-size:16px;line-height:1.6}
+.fin .hero-cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:#6E678C;line-height:1.7}
+footer .wrap{display:grid;gap:8px}
+footer a{color:var(--vio2)}
+
+@media(max-width:900px){
+  .grid,.arena-grid,.ccards{grid-template-columns:1fr 1fr}
+  .tile.big{grid-column:span 2}
+  .row,.row.rev{grid-template-columns:1fr}
+  .row .rv{min-height:240px}
+  .nav-l{display:none}
+  .check{grid-template-columns:1fr}
+  .hero-bg .cols{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  .grid,.arena-grid,.ccards{grid-template-columns:1fr}
+  .tile.big{grid-column:span 1}
+  .hero-bg .cols{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>CONCEPT</b> — Rebrand pitch for Palette Labs by Colin Phillips · not affiliated with or endorsed by Palette Labs · all sample videos AI-generated by Colin</div>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#"><span class="dot"></span>Palette</a>
+    <div class="nav-l">
+      <a href="#showcase">Showcase</a>
+      <a href="#arena">Arena</a>
+      <a href="#creators">Creators</a>
+      <a href="#pitch">The Pitch</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#try">Try it free</a>
+      <a class="btn btn-vio" href="#creators">Get 200 free credits</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <div class="cols">
+      <div class="hcol">
+        <video muted loop playsinline data-src="vid/anime-plaza.mp4" poster="vid/anime-plaza.jpg"></video>
+        <video muted loop playsinline data-src="vid/selfie.mp4" poster="vid/selfie.jpg"></video>
+        <video muted loop playsinline data-src="vid/viking.mp4" poster="vid/viking.jpg"></video>
+      </div>
+      <div class="hcol">
+        <video muted loop playsinline data-src="vid/dreamscape.mp4" poster="vid/dreamscape.jpg"></video>
+        <video muted loop playsinline data-src="vid/anime-rapper.mp4" poster="vid/anime-rapper.jpg"></video>
+        <video muted loop playsinline data-src="vid/stage-crowd.mp4" poster="vid/stage-crowd.jpg"></video>
+      </div>
+      <div class="hcol">
+        <video muted loop playsinline data-src="vid/dance-crowd.mp4" poster="vid/dance-crowd.jpg"></video>
+        <video muted loop playsinline data-src="vid/rooftop-box.mp4" poster="vid/rooftop-box.jpg"></video>
+        <video muted loop playsinline data-src="vid/action-yell.mp4" poster="vid/action-yell.jpg"></video>
+      </div>
+      <div class="hcol">
+        <video muted loop playsinline data-src="vid/anime-bboy.mp4" poster="vid/anime-bboy.jpg"></video>
+        <video muted loop playsinline data-src="vid/paparazzi.mp4" poster="vid/paparazzi.jpg"></video>
+        <video muted loop playsinline data-src="vid/goat-desk.mp4" poster="vid/goat-desk.jpg"></video>
+      </div>
+    </div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <span class="kicker">● A rebrand concept for Palette Labs</span>
+    <h1>The model is good.<br><span class="g">The homepage should prove it.</span></h1>
+    <p>An AI video platform's front door should look like what the models can do — video everywhere, playable before signup, creators on the marquee, and money on the line. This is Palette with the volume turned up.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lime" href="#try">▶ Generate free — no signup</a>
+      <a class="btn btn-ghost" href="#pitch">Read the pitch ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">12</div><div class="l">live demos on this page</div></div>
+      <div class="hstat"><div class="n">$10K</div><div class="l">monthly Arena prize</div></div>
+      <div class="hstat"><div class="n">200</div><div class="l">free credits at signup</div></div>
+      <div class="hstat"><div class="n">0</div><div class="l">signup walls before the work</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq"><div class="marq-in" id="marq">
+  <span><b>SEEDANCE 2.5</b> cinematic · 30s</span><span><b>ANIME</b> full stylization</span><span><b>MOTION TRANSFER</b> dance & action</span><span><b>CHARACTERS</b> consistent cast</span><span><b>UGC</b> creator-style ads</span><span><b>DREAMSCAPES</b> impossible locations</span><span><b>$10K ARENA</b> community voted</span><span><b>CREATOR PROGRAM</b> paid collabs</span>
+</div></div>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="sec-k">Try before signup</div>
+    <h2 class="sec-h">The first generation is the funnel.</h2>
+    <p class="sec-p">Nobody should have to make an account to find out what the models can do. Type a prompt — or tap one — and watch a result land in seconds. Demo mode: these are real Palette-style generations, pre-rendered for this concept.</p>
+    <div class="try-box">
+      <div class="try-bar">
+        <input id="prompt" type="text" placeholder="Describe the shot you want to generate…" readonly>
+        <button class="btn btn-vio" id="genBtn">Generate</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="try-out">
+        <span class="demo-tag">Demo — pre-rendered</span>
+        <div class="try-load" id="loader"><div class="spin"></div><div style="font-size:13px;color:var(--dim)" id="loadtxt">Rendering…</div></div>
+        <video id="outVid" muted loop playsinline poster="vid/dreamscape.jpg" src="vid/dreamscape.mp4"></video>
+      </div>
+      <div class="try-meta"><span>Cost: <b>0 credits</b> · no account needed</span><span id="outLabel">“she sinks into the armchair as the valley opens up”</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="sec-k">The showcase</div>
+    <h2 class="sec-h">Lead with work that looks expensive.</h2>
+    <p class="sec-p">Every tile below is AI-generated. The current Palette homepage shows eight soft demo clips behind a login — this is what a front page looks like when the best community work IS the design.</p>
+    <div class="grid">
+      <div class="tile big"><video muted loop playsinline data-src="vid/anime-plaza.mp4" poster="vid/anime-plaza.jpg"></video><div class="tt"><span class="tn">Cherry Blossom Dance Battle</span><span class="tm">Anime</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/anime-rapper.mp4" poster="vid/anime-rapper.jpg"></video><div class="tt"><span class="tn">Night Cypher</span><span class="tm">Anime</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/dance-crowd.mp4" poster="vid/dance-crowd.jpg"></video><div class="tt"><span class="tn">Street Finals</span><span class="tm">Motion transfer</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/dreamscape.mp4" poster="vid/dreamscape.jpg"></video><div class="tt"><span class="tn">Valley Window</span><span class="tm">Cinematic</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/rooftop-box.mp4" poster="vid/rooftop-box.jpg"></video><div class="tt"><span class="tn">Rooftop Reveal</span><span class="tm">Cinematic</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/stage-crowd.mp4" poster="vid/stage-crowd.jpg"></video><div class="tt"><span class="tn">Front Row</span><span class="tm">Characters</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/viking.mp4" poster="vid/viking.jpg"></video><div class="tt"><span class="tn">Morning Raid</span><span class="tm">Comedy</span></div></div>
+      <div class="tile big"><video muted loop playsinline data-src="vid/paparazzi.mp4" poster="vid/paparazzi.jpg"></video><div class="tt"><span class="tn">Doorstep Paparazzi</span><span class="tm">Characters</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/anime-bboy.mp4" poster="vid/anime-bboy.jpg"></video><div class="tt"><span class="tn">Freeze Frame</span><span class="tm">Anime</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/selfie.mp4" poster="vid/selfie.jpg"></video><div class="tt"><span class="tn">Fan Photo</span><span class="tm">UGC</span></div></div>
+      <div class="tile"><video muted loop playsinline data-src="vid/goat-desk.mp4" poster="vid/goat-desk.jpg"></video><div class="tt"><span class="tn">Desk Goat</span><span class="tm">Comedy</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="arena" id="arena">
+  <div class="wrap">
+    <div class="sec-k">Palette Arena</div>
+    <div class="prize">$10,000</div>
+    <h2 class="sec-h" style="margin-top:14px">Monthly. Best AI short film. Community voted.</h2>
+    <p class="sec-p">Higgsfield proved it: contests turn users into a content engine. Every entry is a Palette ad someone else paid to make. Winners get paid, voters get invested, and the feed fills itself. Tap a card to vote — demo only.</p>
+    <div class="arena-grid">
+      <div class="entry"><video muted loop playsinline data-src="vid/anime-plaza.mp4" poster="vid/anime-plaza.jpg"></video><div class="eb"><div class="en">“Bloom”</div><div class="ec">Anime · 2:14 short</div><div class="vote"><button class="vbtn" data-v="1284">▲ Vote</button><span class="vcount">1,284</span></div></div></div>
+      <div class="entry"><video muted loop playsinline data-src="vid/rooftop-box.mp4" poster="vid/rooftop-box.jpg"></video><div class="eb"><div class="en">“Delivery”</div><div class="ec">Sci-fi · 1:48 short</div><div class="vote"><button class="vbtn" data-v="976">▲ Vote</button><span class="vcount">976</span></div></div></div>
+      <div class="entry"><video muted loop playsinline data-src="vid/viking.mp4" poster="vid/viking.jpg"></video><div class="eb"><div class="en">“Decaf”</div><div class="ec">Comedy · 0:58 short</div><div class="vote"><button class="vbtn" data-v="861">▲ Vote</button><span class="vcount">861</span></div></div></div>
+    </div>
+    <div class="arena-rules">
+      <span><b>Weekly themes</b> — remix drops every Friday</span>
+      <span><b>Public voting</b> — the community picks finalists</span>
+      <span><b>Judged finale</b> — guest creators pick the winner</span>
+      <span><b>Winner takes $10K</b> — runners-up get credit packs</span>
+    </div>
+  </div>
+</section>
+
+<section id="creators">
+  <div class="wrap">
+    <div class="sec-k">Creator program</div>
+    <h2 class="sec-h">Hire the people who already have the audience.</h2>
+    <p class="sec-p">Higgsfield pays YouTubers to build with the tools on camera and hands out credits at signup. Palette should run the same playbook — with a creator roster on the payroll, not just an affiliate link.</p>
+    <div class="ccards">
+      <div class="cc"><span class="tag">Paid</span><div class="ic">🎬</div><h3>YouTuber partnerships</h3><p>Monthly retainers for creators who ship tutorials, shorts and challenge videos built on Palette. Their output doubles as the ad library.</p></div>
+      <div class="cc"><span class="tag">Roster</span><div class="ic">🤖</div><h3>AI influencer squad</h3><p>An in-house cast of AI characters run by social media experts — daily posts, trends, skits. The characters are made on the platform they promote.</p></div>
+      <div class="cc"><span class="tag">Growth</span><div class="ic">⚡</div><h3>200 free credits at signup</h3><p>Every new account starts with enough credits to make something worth posting — plus a watermark that links back. Signups become distribution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pitch" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-k">The pitch, side by side</div>
+    <h2 class="sec-h">What changes, exactly.</h2>
+    <div class="check">
+      <div class="ck bad"><div class="ch">— TODAY'S PALETTE</div>
+        <ul>
+          <li>Eight soft demo clips under the create tab — they undersell the actual model quality</li>
+          <li>Features hidden behind signup; you can't feel the product before the wall</li>
+          <li>Flat, dull brand next to competitors — doesn't look like a video company</li>
+          <li>No creator flywheel: no contests, no paid creators, no reason to post</li>
+        </ul>
+      </div>
+      <div class="ck good"><div class="ch">+ REBRANDED PALETTE</div>
+        <ul>
+          <li>Best-of community work autoplaying from the first pixel — the homepage is a showreel</li>
+          <li>Free sample generation on the homepage, zero signup — the demo IS the funnel</li>
+          <li>Dark, loud, creator-grade brand; every tile looks like a movie poster</li>
+          <li>$10K Arena + paid YouTubers + signup credits = users who market the platform for you</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="rt">
+          <h3>Show every model <span>properly</span></h3>
+          <p>Each model gets a hero reel at its best settings — not a thumbnail grid of mid outputs. If Seedance can do 30-second cinematic shots, the homepage should be playing one.</p>
+          <ul><li>One flagship reel per model, refreshed weekly from community winners</li><li>"Remix this" on every clip — tap to open the exact settings</li><li>Model pages ranked by what's trending, like a charts page</li></ul>
+        </div>
+        <div class="rv"><video muted loop playsinline data-src="vid/dreamscape.mp4" poster="vid/dreamscape.jpg"></video></div>
+      </div>
+      <div class="row rev">
+        <div class="rv"><video muted loop playsinline data-src="vid/anime-bboy.mp4" poster="vid/anime-bboy.jpg"></video></div>
+        <div class="rt">
+          <h3>Price like a <span>membership</span>, not a meter</h3>
+          <p>$100 for one 30-second generation reads as a punishment. Subscriptions with monthly credits make heavy users loyal and casual users comfortable — and the free tier feeds the funnel.</p>
+          <ul><li>Monthly plans with credits included, pay-as-you-go as the exception</li><li>Unlimited lanes on select models to drive daily habit</li><li>Transparent per-shot pricing right in the generate bar</li></ul>
+          <span class="pricepill">Same spend → ~14 videos instead of 1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fin">
+  <div class="wrap">
+    <h2>Make the homepage<br><span style="background:linear-gradient(92deg,var(--vio2),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent">the best ad you run.</span></h2>
+    <p>This page was designed and produced by Colin Phillips — brand, layout, and every AI video on it. Happy to walk through the full strategy: showcase, Arena, creator program, and the content pipeline to feed all three.</p>
+    <div class="hero-cta" style="margin-top:30px">
+      <a class="btn btn-lime" href="https://iyiyi.xyz/portfolio" target="_blank">See my portfolio</a>
+      <a class="btn btn-ghost" href="mailto:iyiyiguy@gmail.com">iyiyiguy@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Concept pitch, not a live product.</b> This page is an independent rebrand concept created by Colin Phillips to pitch design and content direction to Palette Labs. It is not affiliated with, endorsed by, or published by Palette Labs. "Palette" is referenced nominatively as the subject of the pitch.</div>
+    <div>All videos on this page were AI-generated by Colin Phillips. The prompt bar is a pre-rendered demo; no generations run here. Prize amounts, credit numbers and program details are proposals.</div>
+    <div>© 2026 Colin Phillips · <a href="https://iyiyi.xyz">iyiyi.xyz</a> · <a href="https://iyiyi.xyz/portfolio">portfolio</a> · <a href="https://iyiyi.xyz/w">previous concept: W creator campaign</a></div>
+  </div>
+</footer>
+
+<script>
+// lazy-load + play videos only when visible
+const vids=document.querySelectorAll('video[data-src]');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}v.play().catch(()=>{});}
+  else{v.pause();}
+});},{rootMargin:'140px'});
+vids.forEach(v=>io.observe(v));
+
+// marquee duplicate
+const mq=document.getElementById('marq');mq.innerHTML+=mq.innerHTML;
+
+// demo generator
+const demos=[
+ {p:"anime dance battle under glowing cherry blossoms, crowd goes silent",v:"anime-plaza",l:"“the plaza clears as the beat drops”"},
+ {p:"viking drinking coffee in a log cabin, deadpan",v:"viking",l:"“decaf. again.”"},
+ {p:"streamer takes a selfie with a young fan, golden light",v:"selfie",l:"“fan photo, one take”"},
+ {p:"she opens the door to a wall of paparazzi flashes at night",v:"paparazzi",l:"“doorstep ambush, moonlit”"},
+ {p:"breakdancer hits a freeze in front of a midnight crowd",v:"dance-crowd",l:"“street finals, last round”"},
+ {p:"armchair by a window over an impossible green valley",v:"dreamscape",l:"“she sinks in as the valley opens up”"},
+ {p:"goat stands on the desk mid-stream, she keeps scrolling",v:"goat-desk",l:"“the goat stays in the shot”"},
+ {p:"neon rooftop at night, she steps out of a pink glass box",v:"rooftop-box",l:"“the reveal, downtown skyline”"}
+];
+const chipsEl=document.getElementById('chips'),promptEl=document.getElementById('prompt'),
+loader=document.getElementById('loader'),outVid=document.getElementById('outVid'),
+outLabel=document.getElementById('outLabel'),genBtn=document.getElementById('genBtn'),
+loadtxt=document.getElementById('loadtxt');
+let cur=demos[5];
+demos.forEach((d,i)=>{const c=document.createElement('span');c.className='chip'+(i===5?' on':'');c.textContent=d.p;
+ c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cur=d;promptEl.value=d.p;};
+ chipsEl.appendChild(c);});
+promptEl.value=cur.p;
+const phrases=["Rendering…","Blocking the shot…","Lighting pass…","Final frames…"];
+genBtn.onclick=()=>{
+  loader.classList.add('show');let i=0;loadtxt.textContent=phrases[0];
+  const t=setInterval(()=>{i=(i+1)%phrases.length;loadtxt.textContent=phrases[i];},450);
+  setTimeout(()=>{clearInterval(t);loader.classList.remove('show');
+    outVid.src='vid/'+cur.v+'.mp4';outVid.poster='vid/'+cur.v+'.jpg';outVid.play().catch(()=>{});
+    outLabel.textContent=cur.l;},1600);
+};
+
+// demo votes
+document.querySelectorAll('.vbtn').forEach(b=>{b.onclick=()=>{
+  if(b.classList.contains('voted'))return;b.classList.add('voted');b.textContent='✓ Voted';
+  const c=b.parentElement.querySelector('.vcount');c.textContent=(parseInt(c.textContent.replace(/,/g,''))+1).toLocaleString();
+};});
+</script>
+</body>
+</html>
