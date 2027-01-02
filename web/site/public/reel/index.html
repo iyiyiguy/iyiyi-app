@@ -37,5 +37,19 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; bor
 <a href="https://www.youtube.com/@iYiYiapp">YouTube channel</a>
 </div>
 </main>
+<script>
+// The host doesn't serve byte ranges, which iPhones and seeking need. Load the whole file, then play it from memory.
+(async () => {
+  const v = document.querySelector('video');
+  try {
+    const r = await fetch('/reel/reel.mp4');
+    if (!r.ok) return;
+    const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' }));
+    const t = v.currentTime, playing = !v.paused && !v.ended;
+    v.src = url;
+    v.addEventListener('loadedmetadata', () => { if (t) v.currentTime = t; if (playing) v.play().catch(() => {}); }, { once: true });
+  } catch (e) { /* the plain video link keeps working */ }
+})();
+</script>
 </body>
 </html>
